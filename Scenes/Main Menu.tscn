@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://vtmksayj3ahq"]
+
+[ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="2_eotax"]
+[ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_udm2q"]
+
+[sub_resource type="Theme" id="Theme_rbyan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjet1"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lp62"]
+bg_color = Color(0, 0, 0, 0.76862746)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vewo"]
+bg_color = Color(0, 0, 0, 0.87058824)
+
+[node name="Main" type="Control" unique_id=185205556]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="." unique_id=892386546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BG" unique_id=645689221]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="BG/VBoxContainer" unique_id=1139873957]
+custom_minimum_size = Vector2(800, 300)
+custom_maximum_size = Vector2(800, 350)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="BG/VBoxContainer/ColorRect" unique_id=674194131]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -379.0
+offset_top = -185.5
+offset_right = 379.0
+offset_bottom = 185.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_eotax")
+theme_override_font_sizes/font_size = 180
+text = " Place 
+Holder"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="BG/VBoxContainer" unique_id=363313248]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_rbyan")
+theme_override_fonts/font = ExtResource("3_udm2q")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_mjet1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
+text = "start"
+
+[node name="Button3" type="Button" parent="BG/VBoxContainer" unique_id=2136245695]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_rbyan")
+theme_override_fonts/font = ExtResource("3_udm2q")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_mjet1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
+text = "Quit"

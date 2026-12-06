@@ -1,6 +1,11 @@
 extends CharacterBody2D
 #HELLO! these variables and constants are used in diffrent instances, and can be changed.
 
+var gambleCooldown = false
+#current power
+var currentPower = 0
+#next power
+var nextPower = 0
 #a state for if where attacking (slash)
 var isAttacking = false
 #state for slash cooldown
@@ -14,9 +19,9 @@ var shoot_cooldown = false
 #how many downshoots you get (change the other one too)
 var downShoots = 4
 #speed of gaining speed
-const ACCELERATION = 120.0
+var ACCELERATION = 120.0
 #how fast you lose speed while idle
-const FRICTION = 400.0
+var FRICTION = 400.0
 #downward force
 const GRAVITY = 980.0
 #dont change but the scene for bullet
@@ -24,8 +29,11 @@ const bullet = preload("res://Scenes/bullet.tscn")
 
 func _ready() -> void:
 	#make hitbox not active
+	
 	$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled", true)
-
+	nextPower = randi_range(1,6)
+	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\n current power: "+str(currentPower)
+	
 
 func _physics_process(delta: float) -> void:
 	#sets direction from the keys
@@ -48,6 +56,8 @@ func _physics_process(delta: float) -> void:
 	shoot()
 	#handle slash
 	slash()
+	#handle gamble
+	Gamble()
 	#use velocity and move
 	move_and_slide() 
 
@@ -96,11 +106,18 @@ func shoot():
 			temp_bullet.rotation = 90.00
 			temp_bullet.is_down = true
 			downShoots -= 1
+			if currentPower == 3:
+				temp_bullet.scale = Vector2(3,3)
 		else:
 			#normal shoot
-			velocity = Vector2(-$"Visual Stuff".scale.x*500, -300)
+			
 			temp_bullet.rotation = $".".rotation
 			temp_bullet.scale = $"Visual Stuff".scale
+			if currentPower == 3:
+				temp_bullet.scale *= 3
+				velocity = Vector2(-$"Visual Stuff".scale.x*1500, -560)
+			else:
+				velocity = Vector2(-$"Visual Stuff".scale.x*500, -300)
 		#wait
 		await get_tree().create_timer(.5).timeout
 		#go off cooldown
@@ -119,11 +136,30 @@ func slash():
 		slashCooldown = false
 
 
-
+func Gamble():
+	if Input.is_action_just_pressed("GAMBLE") and !gambleCooldown:
+		gambleCooldown = true
+		currentPower = nextPower
+		nextPower = randi_range(1,6)
+		ACCELERATION = 120
+		FRICTION = 400
+		speed = 2000.0  
+		jump_power = -400   
+		$CanvasLayer/Label.text = "next power: "+str(nextPower)+". \n current power: "+str(currentPower)
+		#speed
+		if currentPower == 1:
+			ACCELERATION = 400.0
+			FRICTION = 100.0
+			speed = 4000.0
+		if currentPower == 2:
+			jump_power = -1000
+		await get_tree().create_timer(.7).timeout
+		gambleCooldown = false
 
 func HitSomeone(body: CharacterBody2D) -> void:
 	if isAttacking and !body == $".":
 		if "isDead" in body :
 			body.isDead = true
 			velocity.x += $"Visual Stuff".scale.x *300
+			
 		

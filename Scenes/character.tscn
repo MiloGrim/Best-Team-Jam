@@ -27,7 +27,7 @@ position = Vector2(321, -65)
 process_callback = 0
 limit_smoothed = true
 position_smoothing_enabled = true
-position_smoothing_speed = 3.2
+position_smoothing_speed = 6.0
 rotation_smoothing_enabled = true
 
 [node name="Area2D" type="Area2D" parent="Visual Stuff" unique_id=1973047783]
@@ -45,5 +45,18 @@ shape = SubResource("CapsuleShape2D_rbyan")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1782310874]
 stream = ExtResource("3_owm7s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=983300283]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=629633600]
+offset_left = 38.0
+offset_top = 44.0
+offset_right = 326.0
+offset_bottom = 186.0
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "next power:
+current power:"
 
 [connection signal="body_entered" from="Visual Stuff/Area2D" to="." method="HitSomeone"]

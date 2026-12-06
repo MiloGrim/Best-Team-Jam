@@ -16,9 +16,12 @@ script = ExtResource("1_oduel")
 rotation = 1.5707964
 scale = Vector2(1.3, 1.3)
 shape = SubResource("CapsuleShape2D_rbyan")
+debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=963326986]
 position = Vector2(-1.7484555e-07, -4)
 rotation = 1.5707963
 scale = Vector2(0.16, -0.16)
 texture = ExtResource("1_xjght")
+
+[connection signal="body_entered" from="." to="." method="hitSomeone"]

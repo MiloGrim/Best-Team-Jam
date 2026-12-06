@@ -1,11 +1,15 @@
 extends CharacterBody2D
 #HELLO! these variables and constants are used in diffrent instances, and can be changed.
 
+#a state for if where attacking (slash)
+var isAttacking = false
+#state for slash cooldown
+var slashCooldown = false
 #player max speed
 var speed = 2000.0     
 #jump hight     
 var jump_power = -400.0   
-#dont change but used in shoot for cooldowns
+#state for shoot cooldown
 var shoot_cooldown = false
 #how many downshoots you get (change the other one too)
 var downShoots = 4
@@ -19,7 +23,8 @@ const GRAVITY = 980.0
 const bullet = preload("res://Scenes/bullet.tscn")
 
 func _ready() -> void:
-	pass
+	#make hitbox not active
+	$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled", true)
 
 
 func _physics_process(delta: float) -> void:
@@ -41,6 +46,8 @@ func _physics_process(delta: float) -> void:
 	jump(delta)
 	#handle shots
 	shoot()
+	#handle slash
+	slash()
 	#use velocity and move
 	move_and_slide() 
 
@@ -76,6 +83,7 @@ func shoot():
 		#make a bullet
 		var temp_bullet = bullet.instantiate()
 		temp_bullet.global_position = $".".global_position
+		temp_bullet.char = $"."
 		get_tree().current_scene.add_child(temp_bullet)
 		#go on cooldown
 		shoot_cooldown = true
@@ -84,7 +92,7 @@ func shoot():
 		#if holding down and have downshots
 		if Input.is_action_pressed("down") and downShoots > 0:
 			#send us up and remove 1 downshot
-			velocity.y += -800
+			velocity.y = -800
 			temp_bullet.rotation = 90.00
 			temp_bullet.is_down = true
 			downShoots -= 1
@@ -97,3 +105,25 @@ func shoot():
 		await get_tree().create_timer(.5).timeout
 		#go off cooldown
 		shoot_cooldown = false
+		
+		
+func slash():
+	if Input.is_action_just_pressed("Slash") and !isAttacking and !slashCooldown:
+		isAttacking = true
+		$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled",false)
+		await get_tree().create_timer(.4).timeout
+		isAttacking = false
+		$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled",true)
+		slashCooldown = true
+		await get_tree().create_timer(.4).timeout
+		slashCooldown = false
+
+
+
+
+func HitSomeone(body: CharacterBody2D) -> void:
+	if isAttacking and !body == $".":
+		if "isDead" in body :
+			body.isDead = true
+			velocity.x += $"Visual Stuff".scale.x *300
+		

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bgsh0ti73sm20"]
+
+[ext_resource type="Script" uid="uid://b0lvgo5eo5337" path="res://Scripts/Enemy Test.gd" id="1_3hj5q"]
+[ext_resource type="Texture2D" uid="uid://b3tdrcgu3afxh" path="res://Assets/Enemy.png" id="2_xwtb2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jeto"]
+radius = 300.00003
+height = 2122.4492
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=929729489]
+collision_layer = 2
+collision_mask = 6
+script = ExtResource("1_3hj5q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089455944]
+position = Vector2(5, 0)
+scale = Vector2(0.06, 0.049)
+shape = SubResource("CapsuleShape2D_5jeto")
+
+[node name="Enemy" type="Sprite2D" parent="." unique_id=453137009]
+position = Vector2(-4.5474735e-13, 0)
+scale = Vector2(0.06, 0.049)
+texture = ExtResource("2_xwtb2")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1661311514]
+emitting = false
+amount = 100
+lifetime = 1.17
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+direction = Vector2(100, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 29.7
+initial_velocity_max = 84.16

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxl6u0oproh41"]
 
 [ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="1_r150o"]
+[ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="2_idj7w"]
 
 [sub_resource type="Gradient" id="Gradient_idj7w"]
 
@@ -21,6 +22,8 @@ texture = SubResource("GradientTexture1D_rbyan")
 metadata/_edit_group_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Map" unique_id=1231457932]
+collision_layer = 4
+collision_mask = 7
 physics_material_override = SubResource("PhysicsMaterial_rbyan")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=1579691582]
@@ -29,3 +32,18 @@ scale = Vector2(0.9999997, 0.9999996)
 shape = SubResource("RectangleShape2D_rbyan")
 
 [node name="Char" parent="." unique_id=1635691355 instance=ExtResource("1_r150o")]
+
+[node name="CharacterBody2D" parent="." unique_id=929729489 instance=ExtResource("2_idj7w")]
+position = Vector2(2634, 243)
+
+[node name="CharacterBody2D2" parent="." unique_id=1102280673 instance=ExtResource("2_idj7w")]
+position = Vector2(2405, 243)
+
+[node name="CharacterBody2D3" parent="." unique_id=987777866 instance=ExtResource("2_idj7w")]
+position = Vector2(2103, 243)
+
+[node name="CharacterBody2D4" parent="." unique_id=988425102 instance=ExtResource("2_idj7w")]
+position = Vector2(1621, 186)
+
+[node name="CharacterBody2D5" parent="." unique_id=1536166993 instance=ExtResource("2_idj7w")]
+position = Vector2(1241, 243)

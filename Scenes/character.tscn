@@ -10,8 +10,13 @@ height = 1270.8334
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1635691355]
 script = ExtResource("1_ushfy")
+speed = 600.0
+jump_power = -500.0
 
 [node name="Visual Stuff" type="Node2D" parent="." unique_id=56888567]
+
+[node name="Marker2D" type="Marker2D" parent="Visual Stuff" unique_id=562952767]
+position = Vector2(75, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Visual Stuff" unique_id=755947212]
 position = Vector2(3.0517578e-05, 6.1035156e-05)
@@ -19,11 +24,10 @@ scale = Vector2(0.1, 0.096)
 texture = ExtResource("2_owm7s")
 
 [node name="Camera2D" type="Camera2D" parent="Visual Stuff" unique_id=422665764]
-position = Vector2(321, -65)
 process_callback = 0
 limit_smoothed = true
 position_smoothing_enabled = true
-position_smoothing_speed = 3.2
+position_smoothing_speed = 10.0
 rotation_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352320510]
@@ -33,3 +37,4 @@ shape = SubResource("CapsuleShape2D_rbyan")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1782310874]
 stream = ExtResource("3_owm7s")
+volume_db = -15.0

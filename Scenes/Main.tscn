@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxl6u0oproh41"]
 
 [ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="1_r150o"]
+[ext_resource type="Texture2D" uid="uid://5dj6tb856cqq" path="res://Assets/Revolver.webp" id="2_idj7w"]
 
 [sub_resource type="Gradient" id="Gradient_idj7w"]
 
@@ -29,3 +30,7 @@ scale = Vector2(0.9999997, 0.9999996)
 shape = SubResource("RectangleShape2D_rbyan")
 
 [node name="Char" parent="." unique_id=1635691355 instance=ExtResource("1_r150o")]
+
+[node name="Revolver" type="Sprite2D" parent="." unique_id=2062783730]
+position = Vector2(726, 372)
+texture = ExtResource("2_idj7w")

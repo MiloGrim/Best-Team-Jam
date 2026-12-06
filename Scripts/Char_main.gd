@@ -1,12 +1,21 @@
 extends CharacterBody2D
+#HELLO! these variables and constants are used in diffrent instances, and can be changed.
 
-var speed = 2000.0          
+#player max speed
+var speed = 2000.0     
+#jump hight     
 var jump_power = -400.0   
+#dont change but used in shoot for cooldowns
 var shoot_cooldown = false
+#how many downshoots you get (change the other one too)
 var downShoots = 4
+#speed of gaining speed
 const ACCELERATION = 120.0
+#how fast you lose speed while idle
 const FRICTION = 400.0
+#downward force
 const GRAVITY = 980.0
+#dont change but the scene for bullet
 const bullet = preload("res://Scenes/bullet.tscn")
 
 func _ready() -> void:
@@ -14,20 +23,30 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	#sets direction from the keys
 	var direction: float = Input.get_axis("Left", "Right")
 	if direction == 0.0:
+		#if theres no direction then use friction
 		add_friction(delta)
 	else:
+		#otherwise if we are going the same direction we want to accelerate
 		if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
 			accelerate(direction, delta)
 		else:
+			#if we are NOT going right way then run friction fast
+			#to simulate a turn
 			add_friction(delta*10)
-		
+	
+	#handle jumps
 	jump(delta)
+	#handle shots
 	shoot()
+	#use velocity and move
 	move_and_slide() 
 
+
 func accelerate(direction: float, delta: float) -> void:if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
+	#move and turn
 	velocity.x = move_toward(velocity.x, speed * direction, ACCELERATION * delta)
 	if velocity.x > 0:
 		$"Visual Stuff".scale.x = 1
@@ -35,32 +54,46 @@ func accelerate(direction: float, delta: float) -> void:if (direction+velocity.x
 		$"Visual Stuff".scale.x = -1
 
 func add_friction(delta: float) -> void:
+	#slow down
 	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
 func jump(delta: float) -> void:
+	#if on floor while jumping
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
+		#jump
 		velocity.y = jump_power
 	else:
+		#do gravity
 		velocity.y += GRAVITY * delta
 		
 
 func shoot():
+	#while on floor regen down shots
 	if is_on_floor():
 		downShoots = 4
+		#if we shoot and arnt on cool down
 	if Input.is_action_just_pressed("Shoot") and !shoot_cooldown:
+		#make a bullet
 		var temp_bullet = bullet.instantiate()
 		temp_bullet.global_position = $".".global_position
 		get_tree().current_scene.add_child(temp_bullet)
+		#go on cooldown
 		shoot_cooldown = true
+		#play sfx
 		$AudioStreamPlayer.play()
+		#if holding down and have downshots
 		if Input.is_action_pressed("down") and downShoots > 0:
+			#send us up and remove 1 downshot
 			velocity.y += -800
 			temp_bullet.rotation = 90.00
 			temp_bullet.is_down = true
 			downShoots -= 1
 		else:
+			#normal shoot
 			velocity = Vector2(-$"Visual Stuff".scale.x*500, -300)
 			temp_bullet.rotation = $".".rotation
 			temp_bullet.scale = $"Visual Stuff".scale
+		#wait
 		await get_tree().create_timer(.5).timeout
+		#go off cooldown
 		shoot_cooldown = false

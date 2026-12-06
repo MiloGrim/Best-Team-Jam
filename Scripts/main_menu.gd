@@ -3,7 +3,8 @@ extends Control
 
 # put code that runs when you start game here
 func _ready() -> void:
-	pass
+	#make it pop and use the ui elements.
+	$BG/VBoxContainer/Start.grab_focus()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

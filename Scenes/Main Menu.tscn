@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://vtmksayj3ahq"]
 
+[ext_resource type="Script" uid="uid://cobdxjpfhjk3s" path="res://Scenes/main_menu.gd" id="1_eotax"]
 [ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="2_eotax"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_udm2q"]
+[ext_resource type="AudioStream" uid="uid://uid606gtpbrh" path="res://Assets/Music/Main Menu PLACEHOLDER.wav" id="4_udm2q"]
 
 [sub_resource type="Theme" id="Theme_rbyan"]
 
@@ -9,18 +11,19 @@
 bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lp62"]
-bg_color = Color(0, 0, 0, 0.76862746)
+bg_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vewo"]
-bg_color = Color(0, 0, 0, 0.87058824)
+bg_color = Color(0.1148968, 0.11489681, 0.1148968, 1)
 
-[node name="Main" type="Control" unique_id=185205556]
+[node name="Main Menu" type="Control" unique_id=185205556]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_eotax")
 
 [node name="BG" type="ColorRect" parent="." unique_id=892386546]
 layout_mode = 1
@@ -40,36 +43,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="BG/VBoxContainer" unique_id=1139873957]
-custom_minimum_size = Vector2(800, 300)
-custom_maximum_size = Vector2(800, 350)
+[node name="Title" type="Label" parent="BG/VBoxContainer" unique_id=674194131]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-color = Color(0, 0, 0, 1)
-
-[node name="Label" type="Label" parent="BG/VBoxContainer/ColorRect" unique_id=674194131]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -379.0
-offset_top = -185.5
-offset_right = 379.0
-offset_bottom = 185.5
-grow_horizontal = 2
-grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("2_eotax")
-theme_override_font_sizes/font_size = 180
+theme_override_font_sizes/font_size = 150
 text = " Place 
 Holder"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="BG/VBoxContainer" unique_id=363313248]
+[node name="Start" type="Button" parent="BG/VBoxContainer" unique_id=363313248]
 custom_maximum_size = Vector2(700, -1)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -79,9 +63,9 @@ theme_override_font_sizes/font_size = 100
 theme_override_styles/normal = SubResource("StyleBoxFlat_mjet1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
-text = "start"
+text = "Start"
 
-[node name="Button3" type="Button" parent="BG/VBoxContainer" unique_id=2136245695]
+[node name="Quit" type="Button" parent="BG/VBoxContainer" unique_id=1276506949]
 custom_maximum_size = Vector2(700, -1)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -92,3 +76,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_mjet1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1547658594]
+stream = ExtResource("4_udm2q")
+autoplay = true
+
+[connection signal="button_up" from="BG/VBoxContainer/Start" to="." method="Start"]
+[connection signal="button_up" from="BG/VBoxContainer/Quit" to="." method="Quit"]

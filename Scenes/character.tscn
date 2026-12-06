@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlqwi1y00wpbb"]
 
-[ext_resource type="Script" uid="uid://bh7hnm7ff527e" path="res://Scenes/Char_main.gd" id="1_ushfy"]
+[ext_resource type="Script" uid="uid://bh7hnm7ff527e" path="res://Scripts/Char_main.gd" id="1_ushfy"]
 [ext_resource type="Texture2D" uid="uid://eknm04rnjrwj" path="res://Assets/Char Placeholder.png" id="2_owm7s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rbyan"]
@@ -10,10 +10,20 @@ height = 1270.8334
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1635691355]
 script = ExtResource("1_ushfy")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=755947212]
+[node name="Visual Stuff" type="Node2D" parent="." unique_id=56888567]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual Stuff" unique_id=755947212]
 position = Vector2(3.0517578e-05, 6.1035156e-05)
 scale = Vector2(0.1, 0.096)
 texture = ExtResource("2_owm7s")
+
+[node name="Camera2D" type="Camera2D" parent="Visual Stuff" unique_id=422665764]
+position = Vector2(321, -65)
+process_callback = 0
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 3.2
+rotation_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352320510]
 position = Vector2(0, 2)

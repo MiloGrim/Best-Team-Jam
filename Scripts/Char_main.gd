@@ -11,17 +11,17 @@ var isAttacking = false
 #state for slash cooldown
 var slashCooldown = false
 #player max speed
-var speed = 2000.0     
+@export var speed = 2000.0     
 #jump hight     
-var jump_power = -400.0   
+@export var jump_power = -400.0   
 #state for shoot cooldown
 var shoot_cooldown = false
 #how many downshoots you get (change the other one too)
-var downShoots = 4
+@export var downShoots = 4
 #speed of gaining speed
-var ACCELERATION = 120.0
+@export var ACCELERATION = 120.0
 #how fast you lose speed while idle
-var FRICTION = 400.0
+@export var FRICTION = 400.0
 #downward force
 const GRAVITY = 980.0
 #dont change but the scene for bullet
@@ -162,4 +162,17 @@ func HitSomeone(body: CharacterBody2D) -> void:
 			body.isDead = true
 			velocity.x += $"Visual Stuff".scale.x *300
 			
-		
+
+
+
+func hit_something(area: Area2D) -> void:
+	if "spike" in area:
+		if velocity.x > 100 or velocity.x < -100:
+			velocity.x = -velocity.x*2
+		else: 
+			velocity.x = -$"Visual Stuff".scale.x*1500
+		if !is_on_floor():
+			velocity.y = -1000
+		else:
+			velocity.y = -400
+	

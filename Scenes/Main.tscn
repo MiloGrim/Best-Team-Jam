@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://bxl6u0oproh41"]
 
+[ext_resource type="Script" uid="uid://vuao1r27jxew" path="res://spike.gd" id="1_kln2b"]
 [ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="1_r150o"]
-[ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="2_idj7w"]
+[ext_resource type="PackedScene" uid="uid://ccomw46wug58l" path="res://Scenes/enemy base.tscn" id="2_idj7w"]
 
 [sub_resource type="Gradient" id="Gradient_idj7w"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_rbyan"]
 gradient = SubResource("Gradient_idj7w")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgh2o"]
+size = Vector2(119.749985, 337)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kln2b"]
+size = Vector2(1081.875, 6997.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pbw6q"]
+size = Vector2(1355.876, 7321.5)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rbyan"]
 
@@ -19,16 +29,54 @@ size = Vector2(255.77937, 1.0026431)
 position = Vector2(582.49896, 627)
 scale = Vector2(54.18359, -192.00003)
 texture = SubResource("GradientTexture1D_rbyan")
-metadata/_edit_group_ = true
+
+[node name="Spike" type="Area2D" parent="Map" unique_id=1989698137]
+position = Vector2(-15.918085, 1.7031248)
+scale = Vector2(0.018455772, -0.0052083326)
+collision_layer = 7
+script = ExtResource("1_kln2b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Spike" unique_id=237805192]
+position = Vector2(-190.87497, 80)
+shape = SubResource("RectangleShape2D_rgh2o")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Map/Spike" unique_id=717267159]
+position = Vector2(4246.0005, 80)
+shape = SubResource("RectangleShape2D_rgh2o")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/Spike" unique_id=1967494130]
+position = Vector2(7223.94, -3250.25)
+shape = SubResource("RectangleShape2D_kln2b")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Map/Spike" unique_id=1609407732]
+position = Vector2(-5377.938, -3412.25)
+shape = SubResource("RectangleShape2D_pbw6q")
+debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Map" unique_id=1231457932]
 collision_layer = 4
 collision_mask = 7
 physics_material_override = SubResource("PhysicsMaterial_rbyan")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=1579691582]
 position = Vector2(0.11034393, 0.0013213754)
 scale = Vector2(0.9999997, 0.9999996)
+shape = SubResource("RectangleShape2D_rbyan")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=155782444]
+position = Vector2(128.00002, 17.286457)
+rotation = -1.5707964
+scale = Vector2(0.9999994, 0.9999992)
+shape = SubResource("RectangleShape2D_rbyan")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=1611095944]
+position = Vector2(-127.999985, 18.473957)
+rotation = -1.5707964
+scale = Vector2(0.9999994, 0.9999992)
 shape = SubResource("RectangleShape2D_rbyan")
 
 [node name="Char" parent="." unique_id=1635691355 instance=ExtResource("1_r150o")]

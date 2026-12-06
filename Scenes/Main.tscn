@@ -1,3 +1,33 @@
 [gd_scene format=3 uid="uid://bxl6u0oproh41"]
 
-[node name="Node2D" type="Node2D" unique_id=862332982]
+[ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="1_r150o"]
+
+[sub_resource type="Gradient" id="Gradient_idj7w"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rbyan"]
+gradient = SubResource("Gradient_idj7w")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rbyan"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbyan"]
+size = Vector2(634.46375, 0.7547164)
+
+[node name="Main" type="Node2D" unique_id=862332982]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=405760307]
+position = Vector2(576, 324)
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=1718545042]
+position = Vector2(4.5776367e-05, 255.99997)
+scale = Vector2(4.5156255, 26.500006)
+texture = SubResource("GradientTexture1D_rbyan")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Camera2D/Sprite2D" unique_id=1231457932]
+physics_material_override = SubResource("PhysicsMaterial_rbyan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/Sprite2D/StaticBody2D" unique_id=1579691582]
+position = Vector2(19.155746, 0)
+scale = Vector2(0.99999964, 0.9999996)
+shape = SubResource("RectangleShape2D_rbyan")
+
+[node name="CharacterBody2D" parent="Camera2D" unique_id=1635691355 instance=ExtResource("1_r150o")]

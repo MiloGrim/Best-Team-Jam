@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vtmksayj3ahq"]
 
-[ext_resource type="Script" uid="uid://cobdxjpfhjk3s" path="res://Scenes/main_menu.gd" id="1_eotax"]
+[ext_resource type="Script" uid="uid://cobdxjpfhjk3s" path="res://Scripts/main_menu.gd" id="1_eotax"]
 [ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="2_eotax"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_udm2q"]
 [ext_resource type="AudioStream" uid="uid://uid606gtpbrh" path="res://Assets/Music/Main Menu PLACEHOLDER.wav" id="4_udm2q"]

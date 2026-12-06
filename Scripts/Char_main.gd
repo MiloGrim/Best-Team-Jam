@@ -3,6 +3,7 @@ extends CharacterBody2D
 var speed = 2000.0          
 var jump_power = -400.0   
 var shoot_cooldown = false
+var downShoots = 4
 const ACCELERATION = 120.0
 const FRICTION = 400.0
 const GRAVITY = 980.0
@@ -44,13 +45,22 @@ func jump(delta: float) -> void:
 		
 
 func shoot():
+	if is_on_floor():
+		downShoots = 4
 	if Input.is_action_just_pressed("Shoot") and !shoot_cooldown:
 		var temp_bullet = bullet.instantiate()
 		temp_bullet.global_position = $".".global_position
-		temp_bullet.rotation = $".".rotation
-		temp_bullet.scale = $"Visual Stuff".scale
 		get_tree().current_scene.add_child(temp_bullet)
 		shoot_cooldown = true
-		velocity = Vector2(-$"Visual Stuff".scale.x*200, -100)
+		$AudioStreamPlayer.play()
+		if Input.is_action_pressed("down") and downShoots > 0:
+			velocity.y += -800
+			temp_bullet.rotation = 90.00
+			temp_bullet.is_down = true
+			downShoots -= 1
+		else:
+			velocity = Vector2(-$"Visual Stuff".scale.x*500, -300)
+			temp_bullet.rotation = $".".rotation
+			temp_bullet.scale = $"Visual Stuff".scale
 		await get_tree().create_timer(.5).timeout
 		shoot_cooldown = false

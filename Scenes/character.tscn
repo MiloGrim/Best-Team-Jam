@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bh7hnm7ff527e" path="res://Scripts/Char_main.gd" id="1_ushfy"]
 [ext_resource type="Texture2D" uid="uid://eknm04rnjrwj" path="res://Assets/Char Placeholder.png" id="2_owm7s"]
+[ext_resource type="AudioStream" uid="uid://dgsblvnsfonse" path="res://Assets/SFX/Shoot.mp3" id="3_owm7s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rbyan"]
 radius = 170.0
@@ -29,3 +30,6 @@ rotation_smoothing_enabled = true
 position = Vector2(0, 2)
 scale = Vector2(0.1, 0.096)
 shape = SubResource("CapsuleShape2D_rbyan")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1782310874]
+stream = ExtResource("3_owm7s")

@@ -11,21 +11,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8dd4556b-6c0d-4562-80b4-af0ff922b382" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Bullet.png.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Bullet.png.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Char Placeholder.png.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Char Placeholder.png.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/Rosehot.ttf.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/Rosehot.ttf.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/RoyalFlush-Regular.ttf.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/RoyalFlush-Regular.ttf.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Icon.png.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Icon.png.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Music/Main Menu PLACEHOLDER.wav.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Music/Main Menu PLACEHOLDER.wav.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Revolver.webp.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Revolver.webp.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/SFX/Shoot.mp3.import" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/SFX/Shoot.mp3.import" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scenes/Main Menu.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/Scenes/Main Menu.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scenes/Main.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/Scenes/Main.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scenes/bullet.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/Scenes/bullet.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scenes/character.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/Scenes/character.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scripts/Char_main.gd" beforeDir="false" afterPath="$PROJECT_DIR$/Scripts/Char_main.gd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scripts/bullet.gd" beforeDir="false" afterPath="$PROJECT_DIR$/Scripts/bullet.gd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,7 +48,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Noxo__dev",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",

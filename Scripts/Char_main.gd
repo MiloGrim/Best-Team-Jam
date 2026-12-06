@@ -34,7 +34,8 @@ func _physics_process(delta: float) -> void:
 		#if we are NOT going right way then run friction fast
 		#to simulate a turn
 		add_friction()
-			
+	
+	#The gravity forces
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
@@ -55,6 +56,7 @@ func add_friction() -> void:
 	velocity.x = move_toward(velocity.x, 0.0, friction * speed)
 
 func shoot(direction):
+	#flips the bullet and model depending on which side we are facing
 	if direction != 0:
 		$"Visual Stuff".scale.x = sign(direction)
 	#while on floor regen down shots

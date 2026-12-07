@@ -1,4 +1,5 @@
 extends Area2D
+
 const spike = true
 
 # Called when the node enters the scene tree for the first time.

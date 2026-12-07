@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://mxa1gn6jbbpp"]
 
-[ext_resource type="Script" uid="uid://bi51t0h0ymk5w" path="res://Scenes/complecated_level_test.gd" id="1_4g845"]
+[ext_resource type="Script" uid="uid://bi51t0h0ymk5w" path="res://Scripts/complecated_level_test.gd" id="1_4g845"]
 [ext_resource type="Script" uid="uid://vuao1r27jxew" path="res://Scripts/spike.gd" id="1_kq5hb"]
 [ext_resource type="Texture2D" uid="uid://cjw60pkupqtfd" path="res://Assets/Square.jpeg" id="2_4g845"]
 [ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="2_sm0mb"]
 [ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="3_4g845"]
 [ext_resource type="Texture2D" uid="uid://ji1wj4uy8alu" path="res://Assets/3d-vertical-spiked-metal-chain-border-graphic-element-isolated-transparent-background-png.webp" id="5_ue4y1"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="7_f52td"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ed"]
 size = Vector2(644.2477, 294.15814)

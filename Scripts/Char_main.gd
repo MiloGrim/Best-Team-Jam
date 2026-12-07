@@ -13,7 +13,7 @@ var slashCooldown := false
 #how much air resistance we want
 var air_control := 0.25
 #player max speed
-@export var speed := 500.0     
+@export var speed := 1000.0
 #jump hight     
 @export var jump_power := -560.0   
 #state for shoot cooldown
@@ -21,7 +21,7 @@ var shoot_cooldown := false
 #how many downshoots you get (change the other one too)
 @export var downShoots := 1
 #speed of gaining speed
-@export var ACCELERATION := 400.0
+@export var ACCELERATION := 260.0
 #how fast you lose speed while idle
 @export var FRICTION := 400.0
 #downward force

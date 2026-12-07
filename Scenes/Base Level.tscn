@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ybi7hsv0keca"]
 
+[ext_resource type="Script" uid="uid://c83ty8f03g2lm" path="res://Scenes/base_level.gd" id="1_k2kfw"]
 [ext_resource type="Script" uid="uid://vuao1r27jxew" path="res://Scripts/spike.gd" id="1_lqvj6"]
 [ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="2_k2kfw"]
 [ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="3_0as31"]
@@ -24,6 +25,7 @@ size = Vector2(1355.876, 7321.5)
 size = Vector2(255.77937, 1.0026431)
 
 [node name="Main" type="Node2D" unique_id=862332982]
+script = ExtResource("1_k2kfw")
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1718545042]
 position = Vector2(582.49896, 627)

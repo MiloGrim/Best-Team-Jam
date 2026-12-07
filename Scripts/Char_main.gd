@@ -13,7 +13,7 @@ var slashCooldown = false
 #player max speed
 @export var speed = 2000.0     
 #jump hight     
-@export var jump_power = -400.0   
+@export var jump_power = -560.0   
 #state for shoot cooldown
 var shoot_cooldown = false
 #how many downshoots you get (change the other one too)
@@ -30,9 +30,9 @@ const bullet = preload("res://Scenes/bullet.tscn")
 func _ready() -> void:
 	#make hitbox not active
 	
-	$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled", true)
+	$"Visual Stuff/Area2D/Slash".set_deferred("disabled", true)
 	nextPower = randi_range(1,6)
-	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\n current power: "+str(currentPower)
+	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(currentPower)
 	
 
 func _physics_process(delta: float) -> void:
@@ -102,7 +102,7 @@ func shoot():
 		#if holding down and have downshots
 		if Input.is_action_pressed("down") and downShoots > 0:
 			#send us up and remove 1 downshot
-			velocity.y = -800
+			velocity.y = -900
 			temp_bullet.rotation = 90.00
 			temp_bullet.is_down = true
 			downShoots -= 1
@@ -127,10 +127,12 @@ func shoot():
 func slash():
 	if Input.is_action_just_pressed("Slash") and !isAttacking and !slashCooldown:
 		isAttacking = true
-		$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled",false)
+		$"Visual Stuff/Area2D/Slash".set_deferred("disabled",false)
+		$"Visual Stuff/Area2D/Slash".show()
 		await get_tree().create_timer(.4).timeout
 		isAttacking = false
-		$"Visual Stuff/Area2D/CollisionShape2D".set_deferred("disabled",true)
+		$"Visual Stuff/Area2D/Slash".set_deferred("disabled",true)
+		$"Visual Stuff/Area2D/Slash".hide()
 		slashCooldown = true
 		await get_tree().create_timer(.4).timeout
 		slashCooldown = false
@@ -144,15 +146,15 @@ func Gamble():
 		ACCELERATION = 260
 		FRICTION = 400
 		speed = 2000.0  
-		jump_power = -400   
-		$CanvasLayer/Label.text = "next power: "+str(nextPower)+". \n current power: "+str(currentPower)
+		jump_power = -550   
+		$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(currentPower)
 		#speed
 		if currentPower == 1:
 			ACCELERATION = 400.0
 			FRICTION = 100.0
 			speed = 4000.0
 		if currentPower == 2:
-			jump_power = -1000
+			jump_power = -1100
 		await get_tree().create_timer(.7).timeout
 		gambleCooldown = false
 

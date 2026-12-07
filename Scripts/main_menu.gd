@@ -11,7 +11,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 #on start pressed play this code
 func Start() -> void:
 	#switch the scene to main

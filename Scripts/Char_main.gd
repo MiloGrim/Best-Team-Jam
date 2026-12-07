@@ -17,9 +17,9 @@ var slashCooldown = false
 #state for shoot cooldown
 var shoot_cooldown = false
 #how many downshoots you get (change the other one too)
-@export var downShoots = 4
+@export var downShoots = 1
 #speed of gaining speed
-@export var ACCELERATION = 120.0
+@export var ACCELERATION = 260.0
 #how fast you lose speed while idle
 @export var FRICTION = 400.0
 #downward force
@@ -87,7 +87,7 @@ func jump(delta: float) -> void:
 func shoot():
 	#while on floor regen down shots
 	if is_on_floor():
-		downShoots = 4
+		downShoots = 1
 		#if we shoot and arnt on cool down
 	if Input.is_action_just_pressed("Shoot") and !shoot_cooldown:
 		#make a bullet
@@ -141,7 +141,7 @@ func Gamble():
 		gambleCooldown = true
 		currentPower = nextPower
 		nextPower = randi_range(1,6)
-		ACCELERATION = 120
+		ACCELERATION = 260
 		FRICTION = 400
 		speed = 2000.0  
 		jump_power = -400   

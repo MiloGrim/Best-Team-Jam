@@ -27,7 +27,7 @@ position = Vector2(321, -65)
 process_callback = 0
 limit_smoothed = true
 position_smoothing_enabled = true
-position_smoothing_speed = 6.0
+position_smoothing_speed = 8.0
 rotation_smoothing_enabled = true
 
 [node name="Area2D" type="Area2D" parent="Visual Stuff" unique_id=1973047783]

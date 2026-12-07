@@ -4,7 +4,6 @@ var isDead = false
 var died = false
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-const Dead = preload("res://Assets/dead.png")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -12,7 +11,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	if isDead and !died:
 		$CPUParticles2D.emitting = true
-		$Enemy.texture = Dead
+		$Enemy.hide()
 		$CollisionShape2D.set_deferred("disabled", true)
 		died = true
 

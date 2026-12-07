@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 #on start pressed play this code
 func Start() -> void:
 	#switch the scene to main
-	get_tree().change_scene_to_file("res://Scenes/Main.tscn")
+	get_tree().change_scene_to_file("res://Scenes/complecated level test.tscn")
 
 #on quit pressed play this code
 func Quit() -> void:

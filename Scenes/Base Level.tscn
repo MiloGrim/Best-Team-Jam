@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://bxl6u0oproh41"]
+[gd_scene format=3 uid="uid://ybi7hsv0keca"]
 
-[ext_resource type="Script" uid="uid://vuao1r27jxew" path="res://spike.gd" id="1_kln2b"]
-[ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="1_r150o"]
-[ext_resource type="PackedScene" uid="uid://ccomw46wug58l" path="res://Scenes/enemy base.tscn" id="2_idj7w"]
+[ext_resource type="Script" uid="uid://vuao1r27jxew" path="res://Scripts/spike.gd" id="1_lqvj6"]
+[ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="2_k2kfw"]
+[ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="3_0as31"]
 
 [sub_resource type="Gradient" id="Gradient_idj7w"]
 
@@ -34,7 +34,7 @@ texture = SubResource("GradientTexture1D_rbyan")
 position = Vector2(-15.918085, 1.7031248)
 scale = Vector2(0.018455772, -0.0052083326)
 collision_layer = 7
-script = ExtResource("1_kln2b")
+script = ExtResource("1_lqvj6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Spike" unique_id=237805192]
 position = Vector2(-190.87497, 80)
@@ -79,19 +79,19 @@ rotation = -1.5707964
 scale = Vector2(0.9999994, 0.9999992)
 shape = SubResource("RectangleShape2D_rbyan")
 
-[node name="Char" parent="." unique_id=1635691355 instance=ExtResource("1_r150o")]
+[node name="Char" parent="." unique_id=1635691355 instance=ExtResource("2_k2kfw")]
 
-[node name="CharacterBody2D" parent="." unique_id=929729489 instance=ExtResource("2_idj7w")]
+[node name="CharacterBody2D" parent="." unique_id=929729489 instance=ExtResource("3_0as31")]
 position = Vector2(2634, 243)
 
-[node name="CharacterBody2D2" parent="." unique_id=1102280673 instance=ExtResource("2_idj7w")]
+[node name="CharacterBody2D2" parent="." unique_id=1102280673 instance=ExtResource("3_0as31")]
 position = Vector2(2405, 243)
 
-[node name="CharacterBody2D3" parent="." unique_id=987777866 instance=ExtResource("2_idj7w")]
+[node name="CharacterBody2D3" parent="." unique_id=987777866 instance=ExtResource("3_0as31")]
 position = Vector2(2103, 243)
 
-[node name="CharacterBody2D4" parent="." unique_id=988425102 instance=ExtResource("2_idj7w")]
+[node name="CharacterBody2D4" parent="." unique_id=988425102 instance=ExtResource("3_0as31")]
 position = Vector2(1621, 186)
 
-[node name="CharacterBody2D5" parent="." unique_id=1536166993 instance=ExtResource("2_idj7w")]
+[node name="CharacterBody2D5" parent="." unique_id=1536166993 instance=ExtResource("3_0as31")]
 position = Vector2(1241, 243)

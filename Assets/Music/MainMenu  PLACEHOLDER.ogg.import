@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://l4rfl7wo6ykk"
+path="res://.godot/imported/MainMenu  PLACEHOLDER.ogg-582ca2616af7cb6b95c0904ad7b73d57.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/MainMenu  PLACEHOLDER.ogg"
+dest_files=["res://.godot/imported/MainMenu  PLACEHOLDER.ogg-582ca2616af7cb6b95c0904ad7b73d57.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

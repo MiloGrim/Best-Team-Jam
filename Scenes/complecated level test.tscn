@@ -12,7 +12,7 @@
 size = Vector2(644.2477, 294.15814)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rpai"]
-size = Vector2(246.77472, 115.53929)
+size = Vector2(231.81104, 115.53929)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rbyan"]
 
@@ -44,7 +44,7 @@ size = Vector2(7.1813073, 3.5991373)
 script = ExtResource("1_4g845")
 
 [node name="Char" parent="." unique_id=1635691355 instance=ExtResource("2_sm0mb")]
-position = Vector2(-6124, 424)
+position = Vector2(-6038, 424)
 
 [node name="CharacterBody2D" parent="." unique_id=929729489 instance=ExtResource("3_4g845")]
 position = Vector2(326, 300)
@@ -91,7 +91,7 @@ scale = Vector2(0.235488, 0.65204084)
 texture = ExtResource("5_ue4y1")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/Spike" unique_id=701208191]
-position = Vector2(2586.0002, 122.95569)
+position = Vector2(2586.0002, 109.50003)
 rotation = -1.5707964
 scale = Vector2(0.9965015, 1)
 shape = SubResource("RectangleShape2D_3rpai")
@@ -191,44 +191,46 @@ offset_right = -3630.0
 offset_bottom = 517.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "hold down 
+text = "Hold down
 and shoot
-for a 
+for a
 down shot"
 
 [node name="Label2" type="Label" parent="Map/Additional map art" unique_id=666794544]
 custom_minimum_size = Vector2(1, 1)
-offset_left = -6238.0
-offset_top = 220.0
-offset_right = -5289.0
-offset_bottom = 489.0
+offset_left = -6287.0
+offset_top = 177.0
+offset_right = -5542.0
+offset_bottom = 514.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "WADS + Space to move
-J to shoot - L to slash 
-"
+text = "A S - Move
+S - Watch Down
+Up Arrow / W / Space - Jump
+J - Shoot 
+L - Slash "
 autowrap_mode = 3
 
 [node name="Label3" type="Label" parent="Map/Additional map art" unique_id=151104234]
 custom_minimum_size = Vector2(1, 1)
-offset_left = -5329.0
-offset_top = 515.0
-offset_right = -4380.0
-offset_bottom = 784.0
+offset_left = -5327.0
+offset_top = 324.0
+offset_right = -4770.0
+offset_bottom = 396.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "hit enemies for speed"
+text = "Hit enemies for speed"
 autowrap_mode = 3
 
 [node name="Label4" type="Label" parent="Map/Additional map art" unique_id=1328525295]
 custom_minimum_size = Vector2(1, 1)
-offset_left = -3092.0
-offset_top = 526.0
-offset_right = -2268.0
-offset_bottom = 795.0
+offset_left = -2888.0
+offset_top = 155.0
+offset_right = -2441.0
+offset_bottom = 424.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "hit spikes for speed and hight if in air"
+text = "Hit spikes to win speed and height"
 autowrap_mode = 3
 
 [node name="Label5" type="Label" parent="Map/Additional map art" unique_id=1365638994]

@@ -1,31 +1,33 @@
 extends CharacterBody2D
-#HELLO! these variables and constants are used in diffrent instances, and can be changed.
+#HELLO! these variables and constants are used in different instances, and can be changed.
 
-var gambleCooldown = false
+var gambleCooldown := false
 #current power
-var currentPower = 0
+var currentPower := 0
 #next power
-var nextPower = 0
+var nextPower := 0
 #a state for if where attacking (slash)
-var isAttacking = false
+var isAttacking := false
 #state for slash cooldown
-var slashCooldown = false
+var slashCooldown := false
+#how much air resistance we want
+var air_control := 0.25
 #player max speed
-@export var speed = 2000.0     
+@export var speed := 500.0     
 #jump hight     
-@export var jump_power = -560.0   
+@export var jump_power := -560.0   
 #state for shoot cooldown
-var shoot_cooldown = false
+var shoot_cooldown := false
 #how many downshoots you get (change the other one too)
-@export var downShoots = 1
+@export var downShoots := 1
 #speed of gaining speed
-@export var ACCELERATION = 260.0
+@export var ACCELERATION := 400.0
 #how fast you lose speed while idle
-@export var FRICTION = 400.0
+@export var FRICTION := 400.0
 #downward force
-const GRAVITY = 980.0
+const GRAVITY := 980.0
 #dont change but the scene for bullet
-const bullet = preload("res://Scenes/bullet.tscn")
+const bullet := preload("res://Scenes/bullet.tscn")
 
 func _ready() -> void:
 	#make hitbox not active
@@ -38,17 +40,23 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	#sets direction from the keys
 	var direction: float = Input.get_axis("Left", "Right")
+	if direction > 0:
+		$"Visual Stuff".scale.x = 1
+	elif direction < 0:
+		$"Visual Stuff".scale.x = -1
 	if direction == 0.0:
 		#if theres no direction then use friction
 		add_friction(delta)
 	else:
 		#otherwise if we are going the same direction we want to accelerate
-		if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
+		if velocity.x * direction >= 0:
 			accelerate(direction, delta)
 		else:
-			#if we are NOT going right way then run friction fast
-			#to simulate a turn
-			add_friction(delta*10)
+			# if we are in the floor we apply lot of friction to make a turn better, else we apply less to have better air control
+			if is_on_floor():
+				add_friction(delta * 10)
+			else:
+				add_friction(delta)
 	
 	#handle jumps
 	jump(delta)
@@ -62,17 +70,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide() 
 
 
-func accelerate(direction: float, delta: float) -> void:if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
+func accelerate(direction: float, delta: float) -> void:
 	#move and turn
 	velocity.x = move_toward(velocity.x, speed * direction, ACCELERATION * delta)
-	if velocity.x > 0:
-		$"Visual Stuff".scale.x = 1
-	elif velocity.x < 0:
-		$"Visual Stuff".scale.x = -1
 
 func add_friction(delta: float) -> void:
 	#slow down
-	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
+	var current_friction = FRICTION if is_on_floor() else FRICTION * air_control
+	velocity.x = move_toward(velocity.x, 0.0, current_friction * delta)
 
 func jump(delta: float) -> void:
 	#if on floor while jumping
@@ -91,9 +96,9 @@ func shoot():
 		#if we shoot and arnt on cool down
 	if Input.is_action_just_pressed("Shoot") and !shoot_cooldown:
 		#make a bullet
-		var temp_bullet = bullet.instantiate()
-		temp_bullet.global_position = $".".global_position
-		temp_bullet.char = $"."
+		var temp_bullet := bullet.instantiate()
+		temp_bullet.global_position = global_position
+		temp_bullet.char = self
 		get_tree().current_scene.add_child(temp_bullet)
 		#go on cooldown
 		shoot_cooldown = true
@@ -103,23 +108,19 @@ func shoot():
 		if Input.is_action_pressed("down") and downShoots > 0:
 			#send us up and remove 1 downshot
 			velocity.y = -900
-			temp_bullet.rotation = 90.00
+			temp_bullet.rotation = PI/2 
 			temp_bullet.is_down = true
 			downShoots -= 1
 			if currentPower == 3:
 				temp_bullet.scale = Vector2(3,3)
 		else:
-			#normal shoot
-			
-			temp_bullet.rotation = $".".rotation
-			temp_bullet.scale = $"Visual Stuff".scale
-			if currentPower == 3:
-				temp_bullet.scale *= 3
-				velocity = Vector2(-$"Visual Stuff".scale.x*1500, -560)
-			else:
-				velocity = Vector2(-$"Visual Stuff".scale.x*500, -300)
+			#normal 
+			temp_bullet.scale = $"Visual Stuff".scale * 3.0 if currentPower == 3 else $"Visual Stuff".scale
+			var knockback := 1500.0 if currentPower == 3 else 500.0
+			velocity.x += -$"Visual Stuff".scale.x * knockback
+			velocity.y = -100.0 if currentPower == 3 else -50.0
 		#wait
-		await get_tree().create_timer(.5).timeout
+		await get_tree().create_timer(1).timeout
 		#go off cooldown
 		shoot_cooldown = false
 		
@@ -145,27 +146,25 @@ func Gamble():
 		nextPower = randi_range(1,6)
 		ACCELERATION = 260
 		FRICTION = 400
-		speed = 2000.0  
-		jump_power = -550   
-		$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(currentPower)
+		speed = 2000.0
+		jump_power = -560
+		$CanvasLayer/Label.text = "Next power: "+str(nextPower)+"\nCurrent power: "+str(currentPower)
 		#speed
 		if currentPower == 1:
-			ACCELERATION = 400.0
-			FRICTION = 100.0
-			speed = 4000.0
+			ACCELERATION *= 2
+			FRICTION /= 4 
+			speed *= 2
 		if currentPower == 2:
-			jump_power = -1100
+			jump_power *= 2
 		await get_tree().create_timer(.7).timeout
 		gambleCooldown = false
 
 func HitSomeone(body: CharacterBody2D) -> void:
-	if isAttacking and !body == $".":
+	if isAttacking and body != self:
 		if "isDead" in body :
 			body.isDead = true
 			velocity.x += $"Visual Stuff".scale.x *300
 			
-
-
 
 func hit_something(area: Area2D) -> void:
 	if "spike" in area:

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cobdxjpfhjk3s" path="res://Scripts/main_menu.gd" id="1_eotax"]
 [ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="2_eotax"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_udm2q"]
-[ext_resource type="AudioStream" uid="uid://uid606gtpbrh" path="res://Assets/Music/Main Menu PLACEHOLDER.wav" id="4_udm2q"]
+[ext_resource type="AudioStream" uid="uid://l4rfl7wo6ykk" path="res://Assets/Music/MainMenu  PLACEHOLDER.ogg" id="4_eotax"]
 
 [sub_resource type="Theme" id="Theme_rbyan"]
 
@@ -78,8 +78,11 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
 text = "Quit"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1547658594]
-stream = ExtResource("4_udm2q")
+stream = ExtResource("4_eotax")
+volume_db = -25.0
 autoplay = true
+bus = &"BackGroundMusic"
+parameters/looping = true
 
 [connection signal="button_up" from="BG/VBoxContainer/Start" to="." method="Start"]
 [connection signal="button_up" from="BG/VBoxContainer/Quit" to="." method="Quit"]

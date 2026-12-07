@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://dlqwi1y00wpbb" path="res://Scenes/character.tscn" id="2_k2kfw"]
 [ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="3_0as31"]
 
-
 [sub_resource type="Gradient" id="Gradient_idj7w"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_rbyan"]

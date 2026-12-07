@@ -1,65 +1,85 @@
 extends CharacterBody2D
 # HELLO! these variables and constants are used in diffrent instances, and can be changed.
 
-var gambleCooldown = false
+# Sets direction from the keys
+var direction: float
+
+var gamble_cooldown = false
 # Current power
-var currentPower = 0
+var current_power = 0
 # Next power
 var nextPower = 0
 # A state for if where attacking (slash)
-var isAttacking = false
+var is_attacking = false
 # A state for slash cooldown
-var slashCooldown = false
-# Player max speed
-@export var speed = 2000.0     
-# Jump hight     
-@export var jump_power = -560.0   
+var slash_cooldown = false
 # A state for shoot cooldown
 var shoot_cooldown = false
 # How many downshoots you get (change the other one too)
 @export var downShoots = 1
-# Speed of gaining speed
-@export var ACCELERATION = 260.0
-# How fast you lose speed while idle
-@export var FRICTION = 400.0
+# Component of health
+@onready var health: HealthComponent = $HealthComponent
+
+
+####### Physics variables ######
+@export var max_speed = 2000.0			# Maximum speed
+@export var max_jump_tick: int = 24		# Maximum tick for a large jump (Think of Mario if hard to understand)
+@export var jump_power = -400.0			# Jump velocity
+@export var ACCELERATION = 260.0		# Speed of gaining speed
+@export var FRICTION = 400.0			# How fast you lose speed while idle
+var start_jump_tick: int # For jump tick calculation
+
+# State machine for movement
+var movement_state: MovementState = MovementState.STILL
+
 # Downward force
 const GRAVITY = 980.0
 # Dont change but the scene for bullet
 const bullet = preload("res://Scenes/bullet.tscn")
 
 
+enum MovementState {
+	STILL,
+	MOVE,
+	JUMP,
+	FALL,
+}
+
 func _ready() -> void:
 	# Make hitbox not active
 	$"Visual Stuff/Area2D/Slash".set_deferred("disabled", true)
 	nextPower = randi_range(1,6)
-	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(currentPower)
-	
+	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(current_power)
+
 
 func _physics_process(delta: float) -> void:
-	# Sets direction from the keys
-	var direction: float = Input.get_axis("Left", "Right")
+	if velocity == Vector2.ZERO:
+		movement_state = MovementState.STILL
+	elif is_on_floor():
+		movement_state = MovementState.MOVE
+	# Get input for x-axis
+	direction = Input.get_axis("Left", "Right")
 	if direction == 0.0:
 		# If theres no direction then use friction
 		add_friction(delta)
 	else:
 		# Otherwise if we are going the same direction we want to accelerate
 		if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
-			accelerate(direction, delta)
+			accelerate(delta)
 		else:
-			# If we are NOT going right way then run friction fast
-			# To simulate a turn
+			# If we are NOT going right way then run friction fast to simulate a turn
 			add_friction(delta*10)
 	
 	jump(delta)      # Handle jumps
 	shoot()          # Handle shots
 	slash()          # Handle slash
-	Gamble()         # Handle gamble
+	gamble()         # Handle gamble
 	move_and_slide() # Use velocity and move
 
 
-func accelerate(direction: float, delta: float) -> void:if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
+func accelerate(delta: float) -> void:
 	# Move and turn
-	velocity.x = move_toward(velocity.x, speed * direction, ACCELERATION * delta)
+	velocity.x = move_toward(velocity.x, max_speed * direction, ACCELERATION * delta)
 	if velocity.x > 0:
 		$"Visual Stuff".scale.x = 1
 	elif velocity.x < 0:
@@ -73,12 +93,21 @@ func add_friction(delta: float) -> void:
 
 func jump(delta: float) -> void:
 	# If on floor while jumping
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		# Jump
-		velocity.y = jump_power
-	else:
-		# Do gravity
-		velocity.y += GRAVITY * delta
+	if Input.is_action_pressed("Jump"):
+		if is_on_floor(): # Jump when on floor
+			movement_state = MovementState.JUMP
+			start_jump_tick = Engine.get_physics_frames()
+			velocity.y = jump_power
+			return
+		elif (movement_state == MovementState.JUMP) and (max_jump_tick + start_jump_tick > Engine.get_physics_frames()): # Hold jump to get higher
+			velocity.y = jump_power
+			return
+		else: # Fall when not holding jump
+			pass
+			
+	# Do gravity
+	movement_state = MovementState.FALL
+	velocity.y += GRAVITY * delta
 
 
 func shoot():
@@ -103,13 +132,13 @@ func shoot():
 			temp_bullet.rotation = 90.00
 			temp_bullet.is_down = true
 			downShoots -= 1
-			if currentPower == 3:
+			if current_power == 3:
 				temp_bullet.scale = Vector2(3,3)
 		else:
 			# Normal shoot
 			temp_bullet.rotation = $".".rotation
 			temp_bullet.scale = $"Visual Stuff".scale
-			if currentPower == 3:
+			if current_power == 3:
 				temp_bullet.scale *= 3
 				velocity = Vector2(-$"Visual Stuff".scale.x*1500, -560)
 			else:
@@ -121,48 +150,48 @@ func shoot():
 
 
 func slash():
-	if Input.is_action_just_pressed("Slash") and !isAttacking and !slashCooldown:
-		isAttacking = true
+	if Input.is_action_just_pressed("Slash") and !is_attacking and !slash_cooldown:
+		is_attacking = true
 		$"Visual Stuff/Area2D/Slash".set_deferred("disabled",false)
 		$"Visual Stuff/Area2D/Slash".show()
 		await get_tree().create_timer(.4).timeout
-		isAttacking = false
+		is_attacking = false
 		$"Visual Stuff/Area2D/Slash".set_deferred("disabled",true)
 		$"Visual Stuff/Area2D/Slash".hide()
-		slashCooldown = true
+		slash_cooldown = true
 		await get_tree().create_timer(.4).timeout
-		slashCooldown = false
+		slash_cooldown = false
 
 
-func Gamble():
-	if Input.is_action_just_pressed("GAMBLE") and !gambleCooldown:
-		gambleCooldown = true
-		currentPower = nextPower
+func gamble():
+	if Input.is_action_just_pressed("GAMBLE") and !gamble_cooldown:
+		gamble_cooldown = true
+		current_power = nextPower
 		nextPower = randi_range(1,6)
 		ACCELERATION = 260
 		FRICTION = 400
-		speed = 2000.0  
+		max_speed = 2000.0  
 		jump_power = -550   
-		$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(currentPower)
+		$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(current_power)
 		# Speed
-		if currentPower == 1:
+		if current_power == 1:
 			ACCELERATION = 400.0
 			FRICTION = 100.0
-			speed = 4000.0
-		if currentPower == 2:
+			max_speed = 4000.0
+		if current_power == 2:
 			jump_power = -1100
 		await get_tree().create_timer(.7).timeout
-		gambleCooldown = false
+		gamble_cooldown = false
 
 
-func HitSomeone(body: CharacterBody2D) -> void:
-	if isAttacking and !body == $".":
+func _on_hit_someone(body: CharacterBody2D) -> void:
+	if is_attacking and !body == $".":
 		if "isDead" in body :
 			body.isDead = true
 			velocity.x += $"Visual Stuff".scale.x *300
 
 
-func hit_something(area: Area2D) -> void:
+func _on_hit_something(area: Area2D) -> void:
 	if "spike" in area:
 		if velocity.x > 100 or velocity.x < -100:
 			velocity.x = -velocity.x*2
@@ -172,3 +201,7 @@ func hit_something(area: Area2D) -> void:
 			velocity.y = -1000
 		else:
 			velocity.y = -400
+
+
+func _on_health_changed(body: Node2D) -> void:
+	pass # UI, SFX, and particle if needed

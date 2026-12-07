@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgsh0ti73sm20"]
 
-[ext_resource type="Script" uid="uid://b0lvgo5eo5337" path="res://Scripts/Enemy Test.gd" id="1_3hj5q"]
+[ext_resource type="Script" uid="uid://b0lvgo5eo5337" path="res://Scripts/enemy_test.gd" id="1_3hj5q"]
+[ext_resource type="PackedScene" uid="uid://bq78yv43d8ns8" path="res://Scenes/HealthComponent.tscn" id="2_u8dlx"]
 [ext_resource type="Texture2D" uid="uid://b3tdrcgu3afxh" path="res://Assets/Enemy.png" id="2_xwtb2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jeto"]
@@ -11,6 +12,9 @@ height = 2122.4492
 collision_layer = 2
 collision_mask = 6
 script = ExtResource("1_3hj5q")
+
+[node name="HealthComponent" parent="." unique_id=1689011310 instance=ExtResource("2_u8dlx")]
+max_health = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089455944]
 position = Vector2(5, 0)

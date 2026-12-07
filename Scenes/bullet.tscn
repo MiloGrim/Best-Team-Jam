@@ -23,5 +23,3 @@ position = Vector2(-1.7484555e-07, -4)
 rotation = 1.5707963
 scale = Vector2(0.16, -0.16)
 texture = ExtResource("1_xjght")
-
-[connection signal="body_entered" from="." to="." method="hitSomeone"]

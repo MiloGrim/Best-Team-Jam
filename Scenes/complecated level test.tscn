@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://ji1wj4uy8alu" path="res://Assets/3d-vertical-spiked-metal-chain-border-graphic-element-isolated-transparent-background-png.webp" id="5_ue4y1"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="7_f52td"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ed"]
 size = Vector2(644.2477, 294.15814)
 

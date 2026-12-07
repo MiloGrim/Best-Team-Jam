@@ -14,7 +14,7 @@ collision_mask = 6
 script = ExtResource("1_3hj5q")
 
 [node name="HealthComponent" parent="." unique_id=1689011310 instance=ExtResource("2_u8dlx")]
-max_health = 50
+max_health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089455944]
 position = Vector2(5, 0)

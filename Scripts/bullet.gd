@@ -22,3 +22,4 @@ func _on_hit_someone(body: CharacterBody2D) -> void:
 	var health_component = body.find_child("HealthComponent")
 	if !body == char and health_component is HealthComponent:
 		health_component.damage(damage)
+		queue_free()

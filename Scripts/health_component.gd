@@ -1,7 +1,7 @@
 class_name HealthComponent
 extends Node
 
-signal health_changed(change: int,current: int, maximum: int)
+signal health_changed(change: int, current: int, maximum: int)
 signal died
 
 @export var max_health: int = 100
@@ -36,3 +36,6 @@ func heal(amount: int) -> void:
 	current_health += min(amount, max_health - current_health)
 	#if health_bar: health_bar.value = 1.0 * current_health / max_health
 	health_changed.emit(amount, current_health, max_health)
+	
+func _on_test(change: int, current: int, maximum: int) -> void:
+	print(change, current, maximum)

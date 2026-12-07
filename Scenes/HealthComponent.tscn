@@ -4,3 +4,5 @@
 
 [node name="HealthComponent" type="Node2D" unique_id=1689011310]
 script = ExtResource("1_herxf")
+
+[connection signal="health_changed" from="." to="." method="_on_test"]

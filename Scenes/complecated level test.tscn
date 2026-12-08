@@ -241,3 +241,5 @@ theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
 text = "K to roll, when you roll you get the next value 1-6 shown as next power. "
 autowrap_mode = 3
+
+[connection signal="body_entered" from="Map/Spike" to="Map/Spike" method="Someone_Hit"]

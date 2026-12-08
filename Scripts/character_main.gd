@@ -205,4 +205,4 @@ func _on_hit_something(area: Area2D) -> void:
 
 
 func _on_health_changed(body: Node2D) -> void:
-	pass # UI, SFX, and particle if needed
+	print("hurt")

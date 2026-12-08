@@ -40,6 +40,7 @@ rotation_smoothing_enabled = true
 collision_mask = 2
 
 [node name="Slash" type="CollisionShape2D" parent="Visual Stuff/Area2D" unique_id=691966109]
+visible = false
 position = Vector2(38, 0)
 shape = SubResource("RectangleShape2D_b00ed")
 debug_color = Color(0.99607843, 0, 0, 0.41960785)

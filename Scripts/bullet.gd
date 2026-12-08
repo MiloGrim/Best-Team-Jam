@@ -3,7 +3,6 @@ extends Area2D
 
 var is_down = false
 var char = null
-
 var speed:= 3000
 var damage: int = 10
 

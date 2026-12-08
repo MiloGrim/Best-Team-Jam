@@ -186,8 +186,9 @@ func gamble():
 
 func _on_hit_someone(body: CharacterBody2D) -> void:
 	if is_attacking and !body == $".":
-		if "isDead" in body :
-			body.isDead = true
+		if "isDead" in body:
+			var health = body.get_node("HealthComponent")
+			health.damage(10)
 			velocity.x += $"Visual Stuff".scale.x *300
 
 

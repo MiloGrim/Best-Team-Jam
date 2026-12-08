@@ -38,4 +38,4 @@ func heal(amount: int) -> void:
 	health_changed.emit(amount, current_health, max_health)
 	
 func _on_test(change: int, current: int, maximum: int) -> void:
-	print(change, current, maximum)
+	print("change: ",change, " current: " , current, " max: ", maximum)

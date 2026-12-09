@@ -19,7 +19,7 @@ var shoot_cooldown = false
 @export var downShoots = 1
 # Component of health
 @onready var health: HealthComponent = $HealthComponent
-
+@onready var health_bar: ProgressBar = $CanvasLayer/HealthBar
 
 ####### Physics variables ######
 @export var max_speed = 2000.0			# Maximum speed
@@ -47,6 +47,7 @@ enum MovementState {
 
 func _ready() -> void:
 	# Make hitbox not active
+	health.health_changed.connect(_on_health_changed)
 	$"Visual Stuff/Area2D/Slash".set_deferred("disabled", true)
 	nextPower = randi_range(1,6)
 	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(current_power)
@@ -204,5 +205,5 @@ func _on_hit_something(area: Area2D) -> void:
 			velocity.y = -400
 
 
-func _on_health_changed(body: Node2D) -> void:
-	print("hurt")
+func _on_health_changed(change: int, current: int, maximum: int) -> void:
+	health_bar.set_deferred("value", 1.0 * current / maximum)

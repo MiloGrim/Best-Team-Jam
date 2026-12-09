@@ -13,11 +13,19 @@ size = Vector2(74, 107)
 radius = 170.0
 height = 1270.8334
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xy8id"]
+bg_color = Color(0.6627451, 0.6627451, 0.6627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejsiy"]
+bg_color = Color(0.8039216, 0.36078432, 0.36078432, 1)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1635691355]
 collision_mask = 5
 script = ExtResource("1_ushfy")
 
 [node name="HealthComponent" parent="." unique_id=1689011310 instance=ExtResource("2_ejsiy")]
+position = Vector2(0, -70)
+built_in_health_bar = false
 
 [node name="Visual Stuff" type="Node2D" parent="." unique_id=56888567]
 
@@ -40,7 +48,6 @@ rotation_smoothing_enabled = true
 collision_mask = 2
 
 [node name="Slash" type="CollisionShape2D" parent="Visual Stuff/Area2D" unique_id=691966109]
-visible = false
 position = Vector2(38, 0)
 shape = SubResource("RectangleShape2D_b00ed")
 debug_color = Color(0.99607843, 0, 0, 0.41960785)
@@ -64,13 +71,29 @@ stream = ExtResource("3_owm7s")
 offset_left = 10.0
 offset_top = 2.0
 offset_right = 298.0
-offset_bottom = 144.0
+offset_bottom = 173.0
 size_flags_horizontal = 3
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 40
 text = "next power:
 current power:"
 
-[connection signal="health_changed" from="HealthComponent" to="." method="_on_health_changed"]
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1436873111]
+z_index = 1000
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_xy8id")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ejsiy")
+max_value = 1.0
+value = 1.0
+
 [connection signal="area_entered" from="Visual Stuff/Area2D" to="." method="_on_hit_something"]
 [connection signal="body_entered" from="Visual Stuff/Area2D" to="." method="_on_hit_someone"]

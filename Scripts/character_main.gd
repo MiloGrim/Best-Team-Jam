@@ -125,15 +125,16 @@ func shoot():
 	if is_on_floor():
 		downShoots = 1
 		# If we shoot and arnt on cool down
-	if Input.is_action_pressed("Shoot") and !shoot_cooldown:
+	if Input.is_action_just_pressed("Shoot") and !shoot_cooldown:
 		# Make a bullet
 		var temp_bullet = bullet.instantiate()
 		temp_bullet.global_position = $".".global_position
 		temp_bullet.char = $"."
 		get_tree().current_scene.add_child(temp_bullet)
 		# Go on cooldown
-		shoot_cooldown = false
+		shoot_cooldown = true
 		# Play sfx
+		SFXCheck()
 		$Shoot.play()
 		# If holding down and have downshots
 		if Input.is_action_pressed("down") and downShoots > 0:
@@ -175,6 +176,7 @@ func slash():
 
 func gamble():
 	if Input.is_action_just_pressed("GAMBLE") and !gamble_cooldown:
+		SFXCheck()
 		$Gamble.play()
 		gamble_cooldown = true
 		current_power = nextPower
@@ -217,3 +219,9 @@ func _on_hit_something(area: Area2D) -> void:
 
 func _on_health_changed(change: int, current: int, maximum: int) -> void:
 	health_bar.set_deferred("value", 1.0 * current / maximum)
+
+
+
+func SFXCheck():
+	$Shoot.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume
+	$Gamble.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume

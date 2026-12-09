@@ -4,6 +4,9 @@
 [ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="2_eotax"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_udm2q"]
 [ext_resource type="AudioStream" uid="uid://0dwciypruwhc" path="res://Assets/Music/Title Theme.mp3" id="4_eotax"]
+[ext_resource type="PackedScene" uid="uid://wbnfeh4rjatn" path="res://Scenes/settings.tscn" id="4_udm2q"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_eotax"]
 
 [sub_resource type="Theme" id="Theme_rbyan"]
 
@@ -34,16 +37,23 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BG" unique_id=645689221]
+[node name="ScrollContainer" type="ScrollContainer" parent="BG" unique_id=665211251]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_icons/scroll_hint_vertical = SubResource("ViewportTexture_eotax")
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BG/ScrollContainer" unique_id=645689221]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 alignment = 1
 
-[node name="Title" type="Label" parent="BG/VBoxContainer" unique_id=674194131]
+[node name="Title" type="Label" parent="BG/ScrollContainer/VBoxContainer" unique_id=674194131]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -53,7 +63,7 @@ text = " Place
 Holder"
 horizontal_alignment = 1
 
-[node name="Start" type="Button" parent="BG/VBoxContainer" unique_id=363313248]
+[node name="Start" type="Button" parent="BG/ScrollContainer/VBoxContainer" unique_id=363313248]
 custom_maximum_size = Vector2(700, -1)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -65,7 +75,19 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
 text = "Start"
 
-[node name="Quit" type="Button" parent="BG/VBoxContainer" unique_id=1276506949]
+[node name="Settings" type="Button" parent="BG/ScrollContainer/VBoxContainer" unique_id=1476751005]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_rbyan")
+theme_override_fonts/font = ExtResource("3_udm2q")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_mjet1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
+text = "Settings"
+
+[node name="Quit" type="Button" parent="BG/ScrollContainer/VBoxContainer" unique_id=1276506949]
 custom_maximum_size = Vector2(700, -1)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -77,9 +99,14 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
 text = "Quit"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1547658594]
+[node name="Settings" parent="." unique_id=814106695 instance=ExtResource("4_udm2q")]
+layout_mode = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1547658594]
 stream = ExtResource("4_eotax")
 autoplay = true
+parameters/looping = true
 
-[connection signal="button_up" from="BG/VBoxContainer/Start" to="." method="Start"]
-[connection signal="button_up" from="BG/VBoxContainer/Quit" to="." method="Quit"]
+[connection signal="button_up" from="BG/ScrollContainer/VBoxContainer/Start" to="." method="Start"]
+[connection signal="button_up" from="BG/ScrollContainer/VBoxContainer/Settings" to="." method="Settings_Open"]
+[connection signal="button_up" from="BG/ScrollContainer/VBoxContainer/Quit" to="." method="Quit"]

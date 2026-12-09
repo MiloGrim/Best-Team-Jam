@@ -20,7 +20,7 @@ bg_color = Color(0.6627451, 0.6627451, 0.6627451, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejsiy"]
 bg_color = Color(0.8039216, 0.36078432, 0.36078432, 1)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1635691355]
+[node name="DOOSH" type="CharacterBody2D" unique_id=1635691355]
 collision_mask = 5
 script = ExtResource("1_ushfy")
 
@@ -66,7 +66,7 @@ shape = SubResource("CapsuleShape2D_rbyan")
 
 [node name="Shoot" type="AudioStreamPlayer" parent="." unique_id=1782310874]
 stream = ExtResource("3_owm7s")
-max_polyphony = 3
+max_polyphony = 5
 
 [node name="Gamble" type="AudioStreamPlayer" parent="." unique_id=2008508704]
 stream = ExtResource("6_2mse5")

@@ -4,7 +4,9 @@ extends Control
 # Put code that runs when you start game here
 func _ready() -> void:
 	# Make it pop and use the ui elements.
-	$BG/VBoxContainer/Start.grab_focus()
+	$BG/ScrollContainer/VBoxContainer/Start.grab_focus()
+	#hide scroll bar
+	$BG/ScrollContainer.get_v_scroll_bar().scale.x = 0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,3 +23,7 @@ func Start() -> void:
 func Quit() -> void:
 	# Quit game
 	get_tree().quit()
+func Settings_Open() -> void:
+	$Settings.show()
+	$Settings/ScrollContainer/VBoxContainer/Master.grab_focus()
+	$Settings.initialise()

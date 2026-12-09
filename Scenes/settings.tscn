@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://wbnfeh4rjatn"]
+
+[ext_resource type="Script" uid="uid://fd2g5nakbh1h" path="res://Scripts/Save+Load.gd" id="1_lhmql"]
+[ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="2_aaqfp"]
+[ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_j2dne"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_eotax"]
+
+[sub_resource type="Theme" id="Theme_rbyan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjet1"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lp62"]
+bg_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vewo"]
+bg_color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+
+[node name="Settings" type="ColorRect" unique_id=814106695]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_lhmql")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=472402575]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_icons/scroll_hint_vertical = SubResource("ViewportTexture_eotax")
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2083713768]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Title" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=309354652]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_aaqfp")
+theme_override_font_sizes/font_size = 150
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=515109638]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 80
+text = "Master"
+horizontal_alignment = 1
+
+[node name="Master" type="HSlider" parent="ScrollContainer/VBoxContainer" unique_id=1021114750]
+custom_minimum_size = Vector2(1000, 0)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 10.0
+value = 10.0
+
+[node name="Title3" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1688067653]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 80
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="SFX" type="HSlider" parent="ScrollContainer/VBoxContainer" unique_id=208392339]
+custom_minimum_size = Vector2(1000, 0)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 10.0
+value = 10.0
+
+[node name="Title4" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1659123819]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 80
+text = "Music"
+horizontal_alignment = 1
+
+[node name="Music" type="HSlider" parent="ScrollContainer/VBoxContainer" unique_id=737020048]
+custom_minimum_size = Vector2(1000, 0)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 10.0
+value = 10.0
+
+[node name="Back" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=470560642]
+custom_maximum_size = Vector2(700, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_rbyan")
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_mjet1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4lp62")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0vewo")
+text = "Back"
+
+[connection signal="value_changed" from="ScrollContainer/VBoxContainer/Master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="ScrollContainer/VBoxContainer/SFX" to="." method="_on_sfx_value_changed"]
+[connection signal="value_changed" from="ScrollContainer/VBoxContainer/Music" to="." method="_on_music_value_changed"]
+[connection signal="button_up" from="ScrollContainer/VBoxContainer/Back" to="." method="Settings_Close"]

@@ -4,6 +4,7 @@ extends Node
 signal health_changed(change: int, current: int, maximum: int)
 signal died
 
+
 @export var built_in_health_bar: bool = true
 @export var max_health: int = 100
 var current_health: int
@@ -59,7 +60,7 @@ func damage(amount: int) -> void:
 	if amount <= 0 or is_dead(): return
 	current_health = max(current_health - amount, 0)
 	health_changed.emit(-amount, current_health, max_health)
-	if is_dead():
+	if is_dead() and "died" in get_parent():
 		$"../SFX".play()
 		died.emit()
 
@@ -71,3 +72,8 @@ func heal(amount: int) -> void:
 	
 func _on_test(change: int, current: int, maximum: int) -> void:
 	print("change: ", change, " current: ", current, " max: ", maximum)
+
+
+func SFXCheck():
+	$Shoot.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume
+	$Gamble.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume

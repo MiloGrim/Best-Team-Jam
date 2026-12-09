@@ -16,5 +16,6 @@ func _physics_process(delta: float) -> void:
 		$Enemy.hide()
 		$CollisionShape2D.set_deferred("disabled", true)
 		died = true
+		
 
 	move_and_slide()

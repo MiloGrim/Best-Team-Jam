@@ -1,6 +1,14 @@
 extends CharacterBody2D
 # HELLO! these variables and constants are used in diffrent instances, and can be changed.
 
+const gambleSound = preload("res://Assets/SFX/revolver spin.mp3")
+const shootSound = preload("res://Assets/SFX/Shoot.mp3")
+
+
+
+
+
+
 # Sets direction from the keys
 var direction: float
 
@@ -46,6 +54,7 @@ enum MovementState {
 }
 
 func _ready() -> void:
+	$"Visual Stuff/Area2D/Slash".hide()
 	# Make hitbox not active
 	health.health_changed.connect(_on_health_changed)
 	$"Visual Stuff/Area2D/Slash".set_deferred("disabled", true)
@@ -116,16 +125,16 @@ func shoot():
 	if is_on_floor():
 		downShoots = 1
 		# If we shoot and arnt on cool down
-	if Input.is_action_just_pressed("Shoot") and !shoot_cooldown:
+	if Input.is_action_pressed("Shoot") and !shoot_cooldown:
 		# Make a bullet
 		var temp_bullet = bullet.instantiate()
 		temp_bullet.global_position = $".".global_position
 		temp_bullet.char = $"."
 		get_tree().current_scene.add_child(temp_bullet)
 		# Go on cooldown
-		shoot_cooldown = true
+		shoot_cooldown = false
 		# Play sfx
-		$AudioStreamPlayer.play()
+		$Shoot.play()
 		# If holding down and have downshots
 		if Input.is_action_pressed("down") and downShoots > 0:
 			# Send us up and remove 1 downshot
@@ -166,6 +175,7 @@ func slash():
 
 func gamble():
 	if Input.is_action_just_pressed("GAMBLE") and !gamble_cooldown:
+		$Gamble.play()
 		gamble_cooldown = true
 		current_power = nextPower
 		nextPower = randi_range(1,6)

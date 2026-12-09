@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjwqmai0ppnun"
+path="res://.godot/imported/click B.mp3-5d51ed897de2b00193f230aac671fa45.mp3str"
+
+[deps]
+
+source_file="res://Assets/SFX/click B.mp3"
+dest_files=["res://.godot/imported/click B.mp3-5d51ed897de2b00193f230aac671fa45.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

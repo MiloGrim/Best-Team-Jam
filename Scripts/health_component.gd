@@ -60,6 +60,7 @@ func damage(amount: int) -> void:
 	current_health = max(current_health - amount, 0)
 	health_changed.emit(-amount, current_health, max_health)
 	if is_dead():
+		$"../SFX".play()
 		died.emit()
 
 # Received healing

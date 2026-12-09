@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c4cma0lnkbcip"
+path="res://.godot/imported/revolver spin.mp3-7d5cbe20f648cbeaedc2583e8d8ea5ca.mp3str"
+
+[deps]
+
+source_file="res://Assets/SFX/revolver spin.mp3"
+dest_files=["res://.godot/imported/revolver spin.mp3-7d5cbe20f648cbeaedc2583e8d8ea5ca.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

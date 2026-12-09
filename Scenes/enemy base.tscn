@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b0lvgo5eo5337" path="res://Scripts/enemy_test.gd" id="1_3hj5q"]
 [ext_resource type="PackedScene" uid="uid://bq78yv43d8ns8" path="res://Scenes/HealthComponent.tscn" id="2_u8dlx"]
 [ext_resource type="Texture2D" uid="uid://b3tdrcgu3afxh" path="res://Assets/Enemy.png" id="2_xwtb2"]
+[ext_resource type="AudioStream" uid="uid://bvq34w2pxxmft" path="res://Assets/SFX/basic enemy death.mp3" id="4_festh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jeto"]
 radius = 300.00003
@@ -15,7 +16,6 @@ script = ExtResource("1_3hj5q")
 
 [node name="HealthComponent" parent="." unique_id=1689011310 instance=ExtResource("2_u8dlx")]
 position = Vector2(0, -70)
-built_in_health_bar = null
 max_health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089455944]
@@ -40,3 +40,6 @@ spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 29.7
 initial_velocity_max = 84.16
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1937127479]
+stream = ExtResource("4_festh")

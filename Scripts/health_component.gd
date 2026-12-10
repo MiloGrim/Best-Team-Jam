@@ -61,6 +61,7 @@ func damage(amount: int) -> void:
 	current_health = max(current_health - amount, 0)
 	health_changed.emit(-amount, current_health, max_health)
 	if is_dead() and "died" in get_parent():
+		$"..".SFXCheck()
 		$"../SFX".play()
 		died.emit()
 
@@ -72,8 +73,3 @@ func heal(amount: int) -> void:
 	
 func _on_test(change: int, current: int, maximum: int) -> void:
 	print("change: ", change, " current: ", current, " max: ", maximum)
-
-
-func SFXCheck():
-	$Shoot.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume
-	$Gamble.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume

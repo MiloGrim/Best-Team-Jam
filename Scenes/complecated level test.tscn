@@ -337,8 +337,7 @@ text = "Quit"
 [node name="Music" type="AudioStreamPlayer" parent="CanvasLayer/Control" unique_id=250167738]
 
 [node name="Settings" parent="CanvasLayer/Control" unique_id=814106695 instance=ExtResource("10_bco8f")]
-layout_mode = 0
-anchors_preset = 0
+layout_mode = 1
 
 [connection signal="body_entered" from="Map/Spike" to="Map/Spike" method="Someone_Hit"]
 [connection signal="button_up" from="CanvasLayer/Control/BG/VBoxContainer/Resume" to="CanvasLayer/Control" method="_on_resume_button_up"]

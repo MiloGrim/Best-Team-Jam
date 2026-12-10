@@ -184,7 +184,7 @@ func gamble():
 		ACCELERATION = 260
 		FRICTION = 400
 		max_speed = 2000.0  
-		jump_power = -550   
+		jump_power = -400.0   
 		$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(current_power)
 		# Speed
 		if current_power == 1:

@@ -225,3 +225,10 @@ func _on_health_changed(change: int, current: int, maximum: int) -> void:
 func SFXCheck():
 	$Shoot.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume
 	$Gamble.volume_linear = $"../CanvasLayer/Control/Settings".SFXvolume
+
+
+func died() -> void:
+	get_tree().paused = true
+	$"../CanvasLayer/DeathScreen".show()
+	$"../CanvasLayer/DeathScreen/ColorRect/VBoxContainer/Resume".grab_focus()
+	

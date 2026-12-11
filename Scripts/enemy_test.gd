@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+const iEnemy = null
 var isDead = false
 var died = false
 const SPEED = 300.0

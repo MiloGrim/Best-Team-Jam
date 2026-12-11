@@ -27,3 +27,5 @@ func Settings_Open() -> void:
 	$Settings.show()
 	$Settings/ScrollContainer/VBoxContainer/Master.grab_focus()
 	$Settings.initialise()
+func _on_settings_settings_closed() -> void:
+	$BG/ScrollContainer/VBoxContainer/Settings.grab_focus()

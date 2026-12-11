@@ -26,7 +26,6 @@ script = ExtResource("1_ushfy")
 
 [node name="HealthComponent" parent="." unique_id=1689011310 instance=ExtResource("2_ejsiy")]
 position = Vector2(0, -70)
-built_in_health_bar = false
 
 [node name="Visual Stuff" type="Node2D" parent="." unique_id=56888567]
 
@@ -102,5 +101,6 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ejsiy")
 max_value = 1.0
 value = 1.0
 
+[connection signal="died" from="HealthComponent" to="." method="died"]
 [connection signal="area_entered" from="Visual Stuff/Area2D" to="." method="_on_hit_something"]
 [connection signal="body_entered" from="Visual Stuff/Area2D" to="." method="_on_hit_someone"]

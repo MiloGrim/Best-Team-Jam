@@ -26,3 +26,7 @@ func _on_settings_button_up() -> void:
 	$Settings.initialise()
 func _on_quit_button_up() -> void:
 	get_tree().quit()
+
+
+func _on_settings_settings_closed() -> void:
+	$BG/VBoxContainer/Settings.grab_focus()

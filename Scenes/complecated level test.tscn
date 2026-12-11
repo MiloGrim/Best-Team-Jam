@@ -10,12 +10,13 @@
 [ext_resource type="Script" uid="uid://xwale87gxxho" path="res://Scenes/Menu.gd" id="8_bco8f"]
 [ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="9_bco8f"]
 [ext_resource type="PackedScene" uid="uid://wbnfeh4rjatn" path="res://Scenes/settings.tscn" id="10_bco8f"]
+[ext_resource type="Script" uid="uid://cl1jrnrljr4tu" path="res://Scenes/death screen.gd" id="11_wu0ku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ed"]
-size = Vector2(644.2477, 294.15814)
+size = Vector2(574.2477, 290.15817)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rpai"]
-size = Vector2(246.77472, 115.53929)
+size = Vector2(218.67639, 115.53929)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rbyan"]
 
@@ -47,12 +48,24 @@ size = Vector2(7.1813073, 3.5991373)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjrum"]
 bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gfo3"]
 bg_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qioiu"]
 bg_color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
 
 [node name="Main" type="Node2D" unique_id=862332982]
 script = ExtResource("1_4g845")
@@ -87,25 +100,25 @@ collision_layer = 7
 script = ExtResource("1_kq5hb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Spike" unique_id=1923234171]
-position = Vector2(-1988.0792, -93.87616)
+position = Vector2(-1990.0792, -58.87616)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_b00ed")
 debug_color = Color(0.99607843, 0, 0, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="Map/Spike/CollisionShape2D" unique_id=1673716464]
-position = Vector2(0.12384701, -129.9209)
+position = Vector2(35.123848, -129.9209)
 rotation = 1.5707964
 scale = Vector2(0.235488, 0.65204084)
 texture = ExtResource("5_ue4y1")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Map/Spike/CollisionShape2D" unique_id=513512418]
-position = Vector2(0.12383591, 124.07913)
+position = Vector2(35.123837, 131.07913)
 rotation = 1.5707964
 scale = Vector2(0.235488, 0.65204084)
 texture = ExtResource("5_ue4y1")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/Spike" unique_id=701208191]
-position = Vector2(2586.0002, 122.95569)
+position = Vector2(2586.0002, 136.95569)
 rotation = -1.5707964
 scale = Vector2(0.9965015, 1)
 shape = SubResource("RectangleShape2D_3rpai")
@@ -339,7 +352,63 @@ text = "Quit"
 [node name="Settings" parent="CanvasLayer/Control" unique_id=814106695 instance=ExtResource("10_bco8f")]
 layout_mode = 1
 
+[node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=1532145416]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("11_wu0ku")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/DeathScreen" unique_id=1798283252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5254902)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/DeathScreen/ColorRect" unique_id=1619632651]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -412.0
+offset_top = 83.0
+offset_right = 412.0
+offset_bottom = 466.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/DeathScreen/ColorRect/VBoxContainer" unique_id=1168902005]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("9_bco8f")
+theme_override_font_sizes/font_size = 150
+text = "you died"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="CanvasLayer/DeathScreen/ColorRect/VBoxContainer" unique_id=2020931392]
+custom_maximum_size = Vector2(10000, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_fayb1")
+theme_override_fonts/font = ExtResource("7_f52td")
+theme_override_font_sizes/font_size = 130
+theme_override_styles/normal = SubResource("StyleBoxFlat_wjrum")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8gfo3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qioiu")
+text = "main menu"
+
 [connection signal="body_entered" from="Map/Spike" to="Map/Spike" method="Someone_Hit"]
 [connection signal="button_up" from="CanvasLayer/Control/BG/VBoxContainer/Resume" to="CanvasLayer/Control" method="_on_resume_button_up"]
 [connection signal="button_up" from="CanvasLayer/Control/BG/VBoxContainer/Settings" to="CanvasLayer/Control" method="_on_settings_button_up"]
 [connection signal="button_up" from="CanvasLayer/Control/BG/VBoxContainer/Quit" to="CanvasLayer/Control" method="_on_quit_button_up"]
+[connection signal="settingsClosed" from="CanvasLayer/Control/Settings" to="CanvasLayer/Control" method="_on_settings_settings_closed"]
+[connection signal="button_up" from="CanvasLayer/DeathScreen/ColorRect/VBoxContainer/Resume" to="CanvasLayer/DeathScreen" method="_on_resume_button_up"]

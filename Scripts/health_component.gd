@@ -57,13 +57,14 @@ func is_dead() -> bool:
 
 # Received damage
 func damage(amount: int) -> void:
-	if amount <= 0 or is_dead(): return
+	if amount <= 0 or is_dead():return
 	current_health = max(current_health - amount, 0)
 	health_changed.emit(-amount, current_health, max_health)
-	if is_dead() and "died" in get_parent():
-		$"..".SFXCheck()
-		$"../SFX".play()
-		died.emit()
+	if is_dead():
+		died.emit();
+		if "iEnemy" in get_parent():
+			$"..".SFXCheck()
+			$"../SFX".play()
 
 # Received healing
 func heal(amount: int) -> void:

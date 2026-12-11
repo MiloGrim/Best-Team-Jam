@@ -1,6 +1,6 @@
 extends Node
 
-
+signal settingsClosed
 var SFXvolume = 10
 const path = "user://SaveFile.json"
 
@@ -52,7 +52,7 @@ func calculateLinearVolume(value, master):
 	if value == 8: volumeOutput = 0.8
 	if value == 9: volumeOutput = 0.0
 	if value == 10: volumeOutput = 1.0
-	volumeOutput = clampf(volumeOutput*(master*1.1), 0.0,2)
+	volumeOutput = clampf((volumeOutput*1.1)*master, 0.0,2)
 	return volumeOutput
 
 func _on_music_value_changed(value: float) -> void:
@@ -66,6 +66,7 @@ func Settings_Close() -> void:
 	$".".hide()
 	saveSliderValues()
 	saveData()
+	settingsClosed.emit()
 
 
 func _on_sfx_value_changed(value: float) -> void:

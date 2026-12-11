@@ -50,9 +50,9 @@ func calculateLinearVolume(value, master):
 	if value == 6: volumeOutput = 0.6
 	if value == 7: volumeOutput = 0.7
 	if value == 8: volumeOutput = 0.8
-	if value == 9: volumeOutput = 0.0
+	if value == 9: volumeOutput = 0.9
 	if value == 10: volumeOutput = 1.0
-	volumeOutput = clampf((volumeOutput*1.1)*master, 0.0,2)
+	volumeOutput = clampf((volumeOutput)*master, 0.0,2)
 	return volumeOutput
 
 func _on_music_value_changed(value: float) -> void:

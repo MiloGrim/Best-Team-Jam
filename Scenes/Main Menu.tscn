@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="3_udm2q"]
 [ext_resource type="AudioStream" uid="uid://0dwciypruwhc" path="res://Assets/Music/Title Theme.mp3" id="4_eotax"]
 [ext_resource type="PackedScene" uid="uid://wbnfeh4rjatn" path="res://Scenes/settings.tscn" id="4_udm2q"]
+[ext_resource type="AudioStream" uid="uid://cjwqmai0ppnun" path="res://Assets/SFX/click B.mp3" id="6_mjet1"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_eotax"]
 
@@ -59,8 +60,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("2_eotax")
 theme_override_font_sizes/font_size = 150
-text = " Place 
-Holder"
+text = " Barnum S. 
+Rockheart"
 horizontal_alignment = 1
 
 [node name="Start" type="Button" parent="BG/ScrollContainer/VBoxContainer" unique_id=363313248]
@@ -106,6 +107,10 @@ layout_mode = 1
 stream = ExtResource("4_eotax")
 autoplay = true
 parameters/looping = true
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1235580664]
+stream = ExtResource("6_mjet1")
+parameters/looping = false
 
 [connection signal="button_up" from="BG/ScrollContainer/VBoxContainer/Start" to="." method="Start"]
 [connection signal="button_up" from="BG/ScrollContainer/VBoxContainer/Settings" to="." method="Settings_Open"]

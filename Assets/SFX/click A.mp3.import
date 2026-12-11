@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/click A.mp3-5e682e5996c629ebc7c828779784dd9a.
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

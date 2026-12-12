@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmtrc0gfj1lef"
-path="res://.godot/imported/Bullet.png-01cfc6486bd6711d123faf51c40f38d2.ctex"
+uid="uid://cffc6o6c7pqqb"
+path="res://.godot/imported/Title_screen.jpg-ee12d5345cf7fd158185f5c61f8913a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Bullet.png"
-dest_files=["res://.godot/imported/Bullet.png-01cfc6486bd6711d123faf51c40f38d2.ctex"]
+source_file="res://Assets/main menu/Title_screen.jpg"
+dest_files=["res://.godot/imported/Title_screen.jpg-ee12d5345cf7fd158185f5c61f8913a9.ctex"]
 
 [params]
 

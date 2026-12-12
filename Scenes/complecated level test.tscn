@@ -7,10 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bgsh0ti73sm20" path="res://Scenes/enemy base.tscn" id="3_4g845"]
 [ext_resource type="Texture2D" uid="uid://ji1wj4uy8alu" path="res://Assets/3d-vertical-spiked-metal-chain-border-graphic-element-isolated-transparent-background-png.webp" id="5_ue4y1"]
 [ext_resource type="FontFile" uid="uid://boymlkhjlvvuy" path="res://Assets/Fonts/Rosehot.ttf" id="7_f52td"]
-[ext_resource type="Script" uid="uid://xwale87gxxho" path="res://Scenes/Menu.gd" id="8_bco8f"]
+[ext_resource type="Script" uid="uid://xwale87gxxho" path="res://Scripts/Menu.gd" id="8_bco8f"]
 [ext_resource type="FontFile" uid="uid://boqkw2cncha07" path="res://Assets/Fonts/RoyalFlush-Regular.ttf" id="9_bco8f"]
 [ext_resource type="PackedScene" uid="uid://wbnfeh4rjatn" path="res://Scenes/settings.tscn" id="10_bco8f"]
-[ext_resource type="Script" uid="uid://cl1jrnrljr4tu" path="res://Scenes/death screen.gd" id="11_wu0ku"]
+[ext_resource type="Script" uid="uid://cl1jrnrljr4tu" path="res://Scripts/death screen.gd" id="11_wu0ku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ed"]
 size = Vector2(574.2477, 290.15817)

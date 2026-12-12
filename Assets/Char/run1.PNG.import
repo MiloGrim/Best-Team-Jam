@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5dj6tb856cqq"
-path="res://.godot/imported/Revolver.webp-a871597fb5819afccd7cac6b63a55056.ctex"
+uid="uid://bpqcexqa0yend"
+path="res://.godot/imported/run1.PNG-8a1973b9791675c55a12d0d48ccbb012.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Revolver.webp"
-dest_files=["res://.godot/imported/Revolver.webp-a871597fb5819afccd7cac6b63a55056.ctex"]
+source_file="res://Assets/Char/run1.PNG"
+dest_files=["res://.godot/imported/run1.PNG-8a1973b9791675c55a12d0d48ccbb012.ctex"]
 
 [params]
 

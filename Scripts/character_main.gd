@@ -6,9 +6,9 @@ const shootSound = preload("res://Assets/SFX/Shoot.mp3")
 
 
 
-
-
-
+@onready var sprite = $"Visual Stuff/AnimatedSprite2D"
+var isAirForAnimation = false
+var animationLinger = false
 # Sets direction from the keys
 var direction: float
 
@@ -54,6 +54,7 @@ enum MovementState {
 }
 
 func _ready() -> void:
+	FRICTION = 400.0
 	$"Visual Stuff/Area2D/Slash".hide()
 	# Make hitbox not active
 	health.health_changed.connect(_on_health_changed)
@@ -84,6 +85,7 @@ func _physics_process(delta: float) -> void:
 	shoot()          # Handle shots
 	slash()          # Handle slash
 	gamble()         # Handle gamble
+	handleAnimation()
 	move_and_slide() # Use velocity and move
 
 
@@ -98,6 +100,7 @@ func accelerate(delta: float) -> void:
 
 func add_friction(delta: float) -> void:
 	# Slow down
+	print(delta,FRICTION)
 	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
 
@@ -232,3 +235,37 @@ func died() -> void:
 	$"../CanvasLayer/DeathScreen".show()
 	$"../CanvasLayer/DeathScreen/ColorRect/VBoxContainer/Resume".grab_focus()
 	
+
+
+func handleAnimation() -> void:
+	if animationLinger:
+		return
+
+	if is_on_floor():
+		if Input.is_action_just_pressed("Shoot") and Input.is_action_pressed("down"):
+			play_lingering_animation("down shoot", 0.2)
+		elif Input.is_action_pressed("shoot"):
+			play_lingering_animation("Shoot", 0.2)
+		elif Input.is_action_just_pressed("Jump"):
+			play_lingering_animation("jump start", 0.2)
+		elif isAirForAnimation:
+			isAirForAnimation = false
+			play_lingering_animation("jump end", 0.2)
+		elif direction != 0:
+			sprite.play("run")
+		else:
+			sprite.play("idle")
+	else:
+		isAirForAnimation = true
+		if Input.is_action_pressed("Shoot") and Input.is_action_pressed("down"):
+			play_lingering_animation("down shoot", 0.2)
+		elif Input.is_action_pressed("Shoot"):
+			play_lingering_animation("shoot", 0.2)
+		else:
+			sprite.play("jump")
+
+func play_lingering_animation(anim_name: String, duration: float) -> void:
+	sprite.play(anim_name)
+	animationLinger = true
+	await get_tree().create_timer(duration).timeout
+	animationLinger = false

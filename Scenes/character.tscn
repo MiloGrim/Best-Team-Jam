@@ -2,13 +2,85 @@
 
 [ext_resource type="Script" uid="uid://bh7hnm7ff527e" path="res://Scripts/character_main.gd" id="1_ushfy"]
 [ext_resource type="PackedScene" uid="uid://bq78yv43d8ns8" path="res://Scenes/HealthComponent.tscn" id="2_ejsiy"]
-[ext_resource type="Texture2D" uid="uid://eknm04rnjrwj" path="res://Assets/Char Placeholder.png" id="2_owm7s"]
-[ext_resource type="Texture2D" uid="uid://6icgcb5ayc00" path="res://Assets/slash.png" id="3_nytcm"]
+[ext_resource type="Texture2D" uid="uid://cptyu7vv0vunq" path="res://Assets/Char/down shot.PNG" id="3_le1tg"]
 [ext_resource type="AudioStream" uid="uid://vuiko4sy14fd" path="res://Assets/SFX/Shoot.mp3" id="3_owm7s"]
+[ext_resource type="Texture2D" uid="uid://w1gmkcji2hau" path="res://Assets/Char/jump 1.PNG" id="4_2daya"]
+[ext_resource type="Texture2D" uid="uid://cgbvh4cimsyom" path="res://Assets/Char/jump 2.PNG" id="5_mvyft"]
 [ext_resource type="AudioStream" uid="uid://c4cma0lnkbcip" path="res://Assets/SFX/revolver spin.mp3" id="6_2mse5"]
+[ext_resource type="Texture2D" uid="uid://cwmogrxp6s2xe" path="res://Assets/Char/jump 4.PNG" id="6_dm6ib"]
+[ext_resource type="Texture2D" uid="uid://8mx4o8bebct6" path="res://Assets/Char/jump 1.5.PNG" id="7_q5mnj"]
+[ext_resource type="Texture2D" uid="uid://dbx2ct1ojnpmq" path="res://Assets/Char/run 3.PNG" id="8_w85my"]
+[ext_resource type="Texture2D" uid="uid://dk7jcs322vg3u" path="res://Assets/Char/run 2.PNG" id="9_et0tf"]
+[ext_resource type="Texture2D" uid="uid://bpqcexqa0yend" path="res://Assets/Char/run1.PNG" id="10_hgna0"]
+[ext_resource type="Texture2D" uid="uid://blvqn4dbt0etc" path="res://Assets/Char/shot.PNG" id="11_s7tkn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ed"]
 size = Vector2(74, 107)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rbyan"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_le1tg")
+}],
+"loop": 1,
+"name": &"down shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2daya")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_mvyft")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_dm6ib")
+}],
+"loop": 1,
+"name": &"jump end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_q5mnj")
+}],
+"loop": 1,
+"name": &"jump start",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_w85my")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_et0tf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hgna0")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_s7tkn")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rbyan"]
 radius = 170.0
@@ -22,17 +94,13 @@ bg_color = Color(0.8039216, 0.36078432, 0.36078432, 1)
 
 [node name="DOOSH" type="CharacterBody2D" unique_id=1635691355]
 collision_mask = 5
+slide_on_ceiling = false
 script = ExtResource("1_ushfy")
 
 [node name="HealthComponent" parent="." unique_id=1689011310 instance=ExtResource("2_ejsiy")]
 position = Vector2(0, -70)
 
 [node name="Visual Stuff" type="Node2D" parent="." unique_id=56888567]
-
-[node name="Sprite2D" type="Sprite2D" parent="Visual Stuff" unique_id=755947212]
-position = Vector2(3.0517578e-05, 6.1035156e-05)
-scale = Vector2(0.1, 0.096)
-texture = ExtResource("2_owm7s")
 
 [node name="Camera2D" type="Camera2D" parent="Visual Stuff" unique_id=422665764]
 position = Vector2(326, -114)
@@ -56,7 +124,11 @@ debug_color = Color(0.99607843, 0, 0, 0.41960785)
 [node name="Slash1" type="Sprite2D" parent="Visual Stuff/Area2D/Slash" unique_id=1083313322]
 position = Vector2(4.000001, 2)
 scale = Vector2(0.097372495, 0.29274613)
-texture = ExtResource("3_nytcm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual Stuff" unique_id=1539446453]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_rbyan")
+animation = &"down shoot"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352320510]
 position = Vector2(0, 5)

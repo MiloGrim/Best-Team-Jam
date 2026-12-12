@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpbgvrkcmgo8v"]
 
 [ext_resource type="Script" uid="uid://dtlbpmt6nqxdt" path="res://Scripts/bullet.gd" id="1_oduel"]
-[ext_resource type="Texture2D" uid="uid://cmtrc0gfj1lef" path="res://Assets/Bullet.png" id="1_xjght"]
+[ext_resource type="Texture2D" uid="uid://yhpbf4w0y461" path="res://Assets/Char/Bulletidk.png" id="2_oduel"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rbyan"]
 radius = 14.0
@@ -19,9 +19,9 @@ shape = SubResource("CapsuleShape2D_rbyan")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=963326986]
-position = Vector2(-1.7484555e-07, -4)
+position = Vector2(-10.769231, 13.846153)
 rotation = 1.5707963
-scale = Vector2(0.16, -0.16)
-texture = ExtResource("1_xjght")
+scale = Vector2(-0.87837577, -0.60979813)
+texture = ExtResource("2_oduel")
 
 [connection signal="body_entered" from="." to="." method="_on_hit_someone"]

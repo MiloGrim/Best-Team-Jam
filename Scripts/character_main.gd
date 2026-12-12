@@ -149,13 +149,22 @@ func shoot():
 			if current_power == 3:
 				temp_bullet.scale = Vector2(3,3)
 		else:
+			
 			# Normal shoot
 			temp_bullet.rotation = $".".rotation
 			temp_bullet.scale = $"Visual Stuff".scale
 			if current_power == 3:
+				Engine.time_scale = 0.05
+				$CPUParticles2D.emitting = true
 				temp_bullet.scale *= 3
 				velocity = Vector2(-$"Visual Stuff".scale.x*1500, -560)
+				await get_tree().create_timer(.025).timeout
+				Engine.time_scale = 1.0
+				
 			else:
+				Engine.time_scale = 0.1
+				await get_tree().create_timer(.025).timeout
+				Engine.time_scale = 1.0
 				velocity = Vector2(-$"Visual Stuff".scale.x*500, -300)
 		# Wait
 		await get_tree().create_timer(.5).timeout
@@ -210,6 +219,10 @@ func _on_hit_someone(body: CharacterBody2D) -> void:
 
 func _on_hit_something(area: Area2D) -> void:
 	if "spike" in area:
+		Engine.time_scale = 0.1
+		$CPUParticles2D.emitting = true
+		await get_tree().create_timer(.035).timeout
+		Engine.time_scale = 1.0
 		if velocity.x > 100 or velocity.x < -100:
 			velocity.x = -velocity.x*2
 		else: 
@@ -243,25 +256,34 @@ func handleAnimation() -> void:
 
 	if is_on_floor():
 		if Input.is_action_just_pressed("Shoot") and Input.is_action_pressed("down"):
+			sprite.offset.y = 0
 			play_lingering_animation("down shoot", 0.2)
 		elif Input.is_action_pressed("shoot"):
+			sprite.offset.y = 0
 			play_lingering_animation("Shoot", 0.2)
 		elif Input.is_action_just_pressed("Jump"):
+			sprite.offset.y = -20
 			play_lingering_animation("jump start", 0.2)
 		elif isAirForAnimation:
 			isAirForAnimation = false
+			sprite.offset.y = -26
 			play_lingering_animation("jump end", 0.2)
 		elif direction != 0:
+			sprite.offset.y = 0
 			sprite.play("run")
 		else:
+			sprite.offset.y = -26
 			sprite.play("idle")
 	else:
 		isAirForAnimation = true
 		if Input.is_action_pressed("Shoot") and Input.is_action_pressed("down"):
+			sprite.offset.y = 0
 			play_lingering_animation("down shoot", 0.2)
 		elif Input.is_action_pressed("Shoot"):
+			sprite.offset.y = 0
 			play_lingering_animation("shoot", 0.2)
 		else:
+			sprite.offset.y = -20
 			sprite.play("jump")
 
 func play_lingering_animation(anim_name: String, duration: float) -> void:

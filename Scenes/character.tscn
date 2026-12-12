@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bh7hnm7ff527e" path="res://Scripts/character_main.gd" id="1_ushfy"]
 [ext_resource type="PackedScene" uid="uid://bq78yv43d8ns8" path="res://Scenes/HealthComponent.tscn" id="2_ejsiy"]
 [ext_resource type="Texture2D" uid="uid://cptyu7vv0vunq" path="res://Assets/Char/down shot.PNG" id="3_le1tg"]
+[ext_resource type="Texture2D" uid="uid://bijf7k01vii3u" path="res://Assets/Char/Slash1.png" id="3_mvyft"]
 [ext_resource type="AudioStream" uid="uid://vuiko4sy14fd" path="res://Assets/SFX/Shoot.mp3" id="3_owm7s"]
 [ext_resource type="Texture2D" uid="uid://w1gmkcji2hau" path="res://Assets/Char/jump 1.PNG" id="4_2daya"]
 [ext_resource type="Texture2D" uid="uid://cgbvh4cimsyom" path="res://Assets/Char/jump 2.PNG" id="5_mvyft"]
@@ -13,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dk7jcs322vg3u" path="res://Assets/Char/run 2.PNG" id="9_et0tf"]
 [ext_resource type="Texture2D" uid="uid://bpqcexqa0yend" path="res://Assets/Char/run1.PNG" id="10_hgna0"]
 [ext_resource type="Texture2D" uid="uid://blvqn4dbt0etc" path="res://Assets/Char/shot.PNG" id="11_s7tkn"]
+[ext_resource type="Texture2D" uid="uid://cel7o7gddy038" path="res://Assets/Char/Particule.PNG" id="14_2daya"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ed"]
 size = Vector2(74, 107)
@@ -124,11 +126,13 @@ debug_color = Color(0.99607843, 0, 0, 0.41960785)
 [node name="Slash1" type="Sprite2D" parent="Visual Stuff/Area2D/Slash" unique_id=1083313322]
 position = Vector2(4.000001, 2)
 scale = Vector2(0.097372495, 0.29274613)
+texture = ExtResource("3_mvyft")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual Stuff" unique_id=1539446453]
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_rbyan")
-animation = &"down shoot"
+animation = &"shoot"
+offset = Vector2(0, -20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352320510]
 position = Vector2(0, 5)
@@ -172,6 +176,21 @@ theme_override_styles/background = SubResource("StyleBoxFlat_xy8id")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ejsiy")
 max_value = 1.0
 value = 1.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1302497598]
+emitting = false
+amount = 100
+texture = ExtResource("14_2daya")
+lifetime = 0.7
+one_shot = true
+speed_scale = 1.9100000000000001
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 700)
+initial_velocity_min = 52.13
+initial_velocity_max = 526.06
+scale_amount_min = 0.0
+scale_amount_max = 0.4
 
 [connection signal="died" from="HealthComponent" to="." method="died"]
 [connection signal="area_entered" from="Visual Stuff/Area2D" to="." method="_on_hit_something"]

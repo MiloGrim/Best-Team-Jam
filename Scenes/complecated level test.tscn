@@ -49,6 +49,9 @@ position = Vector2(-6124, 424)
 [node name="CharacterBody2D" parent="." unique_id=929729489 instance=ExtResource("3_4g845")]
 position = Vector2(326, 300)
 
+[node name="CharacterBody2D2" parent="." unique_id=1102280673 instance=ExtResource("3_4g845")]
+position = Vector2(-1154, 300)
+
 [node name="CharacterBody2D3" parent="." unique_id=987777866 instance=ExtResource("3_4g845")]
 position = Vector2(0, 300)
 
@@ -58,11 +61,26 @@ position = Vector2(-443, 300)
 [node name="CharacterBody2D5" parent="." unique_id=1536166993 instance=ExtResource("3_4g845")]
 position = Vector2(-751, 300)
 
-[node name="CharacterBody2D2" parent="." unique_id=1102280673 instance=ExtResource("3_4g845")]
-position = Vector2(-1154, 300)
-
 [node name="CharacterBody2D6" parent="." unique_id=253936430 instance=ExtResource("3_4g845")]
 position = Vector2(-5066, 458)
+
+[node name="CharacterBody2D7" parent="." unique_id=109862646 instance=ExtResource("3_4g845")]
+position = Vector2(-5180, -232)
+
+[node name="CharacterBody2D8" parent="." unique_id=545103622 instance=ExtResource("3_4g845")]
+position = Vector2(-4118, -215)
+
+[node name="CharacterBody2D9" parent="." unique_id=1186792307 instance=ExtResource("3_4g845")]
+position = Vector2(5764, -69)
+
+[node name="CharacterBody2D10" parent="." unique_id=1539028599 instance=ExtResource("3_4g845")]
+position = Vector2(6916, -82)
+
+[node name="CharacterBody2D11" parent="." unique_id=754676452 instance=ExtResource("3_4g845")]
+position = Vector2(7857, -87)
+
+[node name="CharacterBody2D12" parent="." unique_id=667179168 instance=ExtResource("3_4g845")]
+position = Vector2(9110, -76)
 
 [node name="Map" type="Node2D" parent="." unique_id=542457801]
 
@@ -116,14 +134,110 @@ scale = Vector2(0.9999997, 0.9999996)
 shape = SubResource("RectangleShape2D_bco8f")
 
 [node name="main plat" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1718545042]
-position = Vector2(-0.09187937, 0.04815817)
-scale = Vector2(0.4098547, 0.0030593383)
+position = Vector2(26.549046, 0.04815817)
+scale = Vector2(0.49551687, 0.0030593383)
+texture = ExtResource("2_4g845")
+
+[node name="main plat2" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=614972848]
+position = Vector2(197.35728, 0.14972013)
+scale = Vector2(0.012894244, -0.003417503)
+texture = ExtResource("2_4g845")
+
+[node name="main plat3" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=153269089]
+position = Vector2(213.49681, 0.86895096)
+scale = Vector2(-0.014418665, 0.0015013972)
+texture = ExtResource("2_4g845")
+
+[node name="main plat5" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1475142252]
+position = Vector2(288.11972, 2.8148253)
+scale = Vector2(-0.076193996, 0.0025423374)
+texture = ExtResource("2_4g845")
+
+[node name="main plat4" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1992500523]
+position = Vector2(250.3807, 2.024721)
+rotation = -3.1415927
+scale = Vector2(0.010932784, -0.0015301562)
+texture = ExtResource("2_4g845")
+
+[node name="main plat8" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=2040012329]
+position = Vector2(309.8252, 4.8156605)
+rotation = 3.1415925
+scale = Vector2(0.0081337225, -0.0010245086)
+texture = ExtResource("2_4g845")
+
+[node name="main plat9" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1668266282]
+position = Vector2(299.8422, 5.9830546)
+scale = Vector2(0.0123368455, 0.0008925043)
+texture = ExtResource("2_4g845")
+
+[node name="main plat10" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1489729573]
+position = Vector2(281.13834, 6.8058257)
+rotation = 3.1415925
+scale = Vector2(0.03993029, -0.00087474094)
+texture = ExtResource("2_4g845")
+
+[node name="main plat13" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=137288792]
+position = Vector2(159.17227, 12.462223)
+scale = Vector2(0.08500415, 0.0009835718)
+skew = -9.9658966e-05
+texture = ExtResource("2_4g845")
+
+[node name="main plat12" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=738002354]
+position = Vector2(255.99127, 7.930972)
+rotation = 3.1415925
+scale = Vector2(0.017159715, -0.0011059429)
+skew = 9.8109245e-05
+texture = ExtResource("2_4g845")
+
+[node name="main plat11" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1961299755]
+position = Vector2(236.30086, 8.743472)
+rotation = 3.1415925
+scale = Vector2(0.016447702, -0.0013982537)
+skew = 0.00013065338
+texture = ExtResource("2_4g845")
+
+[node name="main plat14" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=393340409]
+position = Vector2(218.09448, 9.790345)
+rotation = 3.1415925
+scale = Vector2(0.0054883156, -0.001104031)
+skew = 0.0001553297
+texture = ExtResource("2_4g845")
+
+[node name="main plat11" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D/main plat14" unique_id=290399190]
+position = Vector2(1495.1085, 636.8723)
+scale = Vector2(1.4562675, 0.61098814)
+texture = ExtResource("2_4g845")
+
+[node name="main plat11" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D/main plat14/main plat11" unique_id=316425493]
+position = Vector2(1173.0571, -687.1887)
+scale = Vector2(1.1427944, 0.8170159)
+texture = ExtResource("2_4g845")
+
+[node name="main plat11" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D/main plat14/main plat11/main plat11" unique_id=2112804724]
+position = Vector2(807.7289, 503.29745)
+scale = Vector2(0.8958964, 0.7366209)
+texture = ExtResource("2_4g845")
+
+[node name="main plat11" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D/main plat14/main plat11/main plat11/main plat11" unique_id=1096747497]
+position = Vector2(582.44257, 2395.8271)
+scale = Vector2(0.86656266, 0.9386869)
+texture = ExtResource("2_4g845")
+
+[node name="main plat6" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=1399761657]
+position = Vector2(240.28542, 0.16534513)
+scale = Vector2(-0.0077748513, 0.0009634294)
+texture = ExtResource("2_4g845")
+
+[node name="main plat7" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D" unique_id=161550913]
+position = Vector2(229.49297, 1.7101114)
+rotation = -3.1415927
+scale = Vector2(0.010479052, -0.0013034628)
 texture = ExtResource("2_4g845")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=155782444]
-position = Vector2(128.00002, 17.286457)
+position = Vector2(311.54266, 18.010412)
 rotation = -1.5707964
-scale = Vector2(0.9999994, 0.9999992)
+scale = Vector2(0.9999994, 0.99999917)
 shape = SubResource("RectangleShape2D_rbyan")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=1611095944]
@@ -140,6 +254,16 @@ shape = SubResource("RectangleShape2D_5jeto")
 [node name="Sprite2D" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D2" unique_id=1131174555]
 position = Vector2(-0.00015356764, 0.08844949)
 scale = Vector2(0.011068084, 0.007751654)
+texture = ExtResource("2_4g845")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D2" unique_id=1598700878]
+position = Vector2(210.05508, 3.047103)
+scale = Vector2(-0.12297687, 0.0052106995)
+texture = ExtResource("2_4g845")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Map/StaticBody2D/CollisionShape2D2" unique_id=2106951270]
+position = Vector2(164.27519, 0.67635626)
+scale = Vector2(0.009640675, -0.010150631)
 texture = ExtResource("2_4g845")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Map/StaticBody2D" unique_id=942502924]
@@ -185,16 +309,13 @@ texture = ExtResource("2_4g845")
 [node name="Additional map art" type="Node2D" parent="Map" unique_id=1194084196]
 
 [node name="Label" type="Label" parent="Map/Additional map art" unique_id=1566429873]
-offset_left = -3930.0
-offset_top = 248.0
-offset_right = -3630.0
-offset_bottom = 517.0
+offset_left = -4495.0
+offset_top = 40.0
+offset_right = -3552.0
+offset_bottom = 156.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "hold down 
-and shoot
-for a 
-down shot"
+text = "hold down and shoot for a down shot"
 
 [node name="Label2" type="Label" parent="Map/Additional map art" unique_id=666794544]
 custom_minimum_size = Vector2(1, 1)
@@ -204,7 +325,7 @@ offset_right = -5289.0
 offset_bottom = 489.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "WADS + Space to move
+text = "WADS / Arrow Keys + Space to move
 J to shoot - L to slash 
 "
 autowrap_mode = 3
@@ -213,22 +334,22 @@ autowrap_mode = 3
 custom_minimum_size = Vector2(1, 1)
 offset_left = -5329.0
 offset_top = 515.0
-offset_right = -4380.0
+offset_right = -4809.0
 offset_bottom = 784.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "hit enemies for speed"
+text = "Hit enemies with slash to gain speed"
 autowrap_mode = 3
 
 [node name="Label4" type="Label" parent="Map/Additional map art" unique_id=1328525295]
 custom_minimum_size = Vector2(1, 1)
 offset_left = -3092.0
 offset_top = 526.0
-offset_right = -2268.0
+offset_right = -2397.0
 offset_bottom = 795.0
 theme_override_fonts/font = ExtResource("7_f52td")
 theme_override_font_sizes/font_size = 50
-text = "hit spikes for speed and hight if in air"
+text = "Hit spikes with slash for speed and hight if in air"
 autowrap_mode = 3
 
 [node name="Label5" type="Label" parent="Map/Additional map art" unique_id=1365638994]

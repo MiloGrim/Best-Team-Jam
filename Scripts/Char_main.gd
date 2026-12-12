@@ -1,6 +1,13 @@
+class_name PlayerCharacter
 extends CharacterBody2D
-#HELLO! these variables and constants are used in diffrent instances, and can be changed.
 
+#Character's health
+signal healthChanged(currentHealth, maxHealth)
+
+@export var maxHealth: int = 100
+var currentHealth: int = 100
+
+#HELLO! these variables and constants are used in diffrent instances, and can be changed.
 var gambleCooldown = false
 #current power
 var currentPower = 0
@@ -28,8 +35,9 @@ const GRAVITY = 980.0
 const bullet = preload("res://Scenes/bullet.tscn")
 
 func _ready() -> void:
-	#make hitbox not active
+	currentHealth = maxHealth
 	
+	#make hitbox not active
 	$"Visual Stuff/Area2D/Slash".set_deferred("disabled", true)
 	nextPower = randi_range(1,6)
 	$CanvasLayer/Label.text = "next power: "+str(nextPower)+"\ncurrent power: "+str(currentPower)
@@ -61,8 +69,7 @@ func _physics_process(delta: float) -> void:
 	#use velocity and move
 	move_and_slide() 
 
-
-func accelerate(direction: float, delta: float) -> void:if (direction+velocity.x > velocity.x and velocity.x > 0) or (direction+velocity.x < velocity.x and velocity.x < 0) or (velocity.x == 0):
+func accelerate(direction: float, delta: float) -> void:
 	#move and turn
 	velocity.x = move_toward(velocity.x, speed * direction, ACCELERATION * delta)
 	if velocity.x > 0:
@@ -177,4 +184,19 @@ func hit_something(area: Area2D) -> void:
 			velocity.y = -1000
 		else:
 			velocity.y = -400
+
+#function to take damage
+func take_damage(amount: int) -> void:
+	currentHealth -= amount
+	#restricts the current health between 0 and maxhealth
+	currentHealth = clampi(currentHealth, 0, maxHealth)
+	healthChanged.emit(currentHealth, maxHealth)
 	
+func heal(amount: int) -> void:
+	currentHealth += amount
+	currentHealth = clampi(currentHealth, 0, maxHealth)
+	healthChanged.emit(currentHealth, maxHealth)
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		take_damage(10)
